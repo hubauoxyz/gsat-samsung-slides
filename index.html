@@ -1,0 +1,1782 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Slide Đề Thi GSAT Samsung — Câu Hỏi, Đáp Án & Lời Giải</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --background: #f4f6fb;
+      --content: #f8fafc;
+      --card: #ffffff;
+      --border: #e2e8f0;
+      --card-border: #e2e8f0;
+      --foreground: #0f172a;
+      --muted-foreground: #64748b;
+      --primary: #1428a0;
+      --primary-foreground: #ffffff;
+      --secondary: #f1f5f9;
+      --secondary-foreground: #1e293b;
+      --accent: #0284c7;
+      --link: #1d4ed8;
+      --success: #15803d;
+      --warning: #b45309;
+      --error: #dc2626;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --background: #0b1120;
+        --content: #111827;
+        --card: #172033;
+        --border: #2a364d;
+        --card-border: #2a364d;
+        --foreground: #f1f5f9;
+        --muted-foreground: #94a3b8;
+        --primary: #60a5fa;
+        --primary-foreground: #0b1120;
+        --secondary: #1e293b;
+        --secondary-foreground: #e2e8f0;
+        --accent: #38bdf8;
+        --link: #93c5fd;
+        --success: #4ade80;
+        --warning: #fbbf24;
+        --error: #f87171;
+      }
+    }
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+    .slide-fade {
+      animation: fadeSlide 0.22s ease-out;
+    }
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0">
+  <div class="max-w-5xl mx-auto px-3 sm:px-6 py-4 sm:py-6 space-y-4">
+    <!-- Top Header & Progress -->
+    <header class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3 sm:p-4 space-y-3">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div class="w-8 h-8 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] flex items-center justify-center font-bold text-sm shrink-0">G</div>
+          <div class="min-w-0">
+            <h1 id="headerTitle" class="text-sm sm:text-base font-bold leading-tight truncate">Ôn luyện GSAT Samsung</h1>
+            <p class="text-xs text-[var(--muted-foreground)] truncate">Tổng hợp từ 4 video chữa đề trên YouTube • Có đáp án &amp; lời giải chi tiết</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <span id="scoreBadge" class="text-xs font-medium px-2.5 py-1 rounded-full bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] tabular-nums">
+            Điểm: 0/0
+          </span>
+          <button id="toggleAllBtn" type="button" class="text-xs font-medium px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--content)] hover:bg-[var(--secondary)] transition-colors cursor-pointer">
+            Hiện tất cả đáp án
+          </button>
+        </div>
+      </div>
+
+      <!-- Progress bar -->
+      <div class="space-y-1.5">
+        <div class="w-full h-1.5 bg-[var(--secondary)] rounded-full overflow-hidden">
+          <div id="progressBar" class="h-full bg-[var(--primary)] rounded-full transition-all duration-300" style="width: 0%;"></div>
+        </div>
+        <div class="flex items-center justify-between gap-2 text-xs text-[var(--muted-foreground)]">
+          <span id="slideCounter" class="tabular-nums">Trang bìa</span>
+          <div class="hidden sm:flex items-center gap-2">
+            <span>Phím tắt:</span>
+            <kbd class="px-1.5 py-0.5 rounded bg-[var(--secondary)] border border-[var(--border)] text-xs">←</kbd>
+            <kbd class="px-1.5 py-0.5 rounded bg-[var(--secondary)] border border-[var(--border)] text-xs">→</kbd>
+            <span>chuyển slide</span>
+            <kbd class="px-1.5 py-0.5 rounded bg-[var(--secondary)] border border-[var(--border)] text-xs">Space</kbd>
+            <span>xem lời giải</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Category Filter Bar -->
+      <div id="filterBar" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pt-0.5"></div>
+
+      <!-- Slide Quick Navigation Strip -->
+      <div id="navStrip" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pt-1 border-t border-[var(--border)]/60"></div>
+    </header>
+
+    <!-- Main Slide Stage -->
+    <main id="slideStage" class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-6 min-h-[420px] flex flex-col justify-between slide-fade"></main>
+
+    <!-- Bottom Navigation Controls -->
+    <footer class="flex items-center justify-between gap-3">
+      <button id="prevBtn" type="button" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-sm font-medium bg-[var(--card)] border border-[var(--border)] hover:bg-[var(--secondary)] disabled:opacity-40 disabled:cursor-not-allowed transition-colors cursor-pointer">
+        ← Câu trước
+      </button>
+      <button id="solutionBtn" type="button" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-sm font-medium bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] hover:opacity-90 transition-opacity cursor-pointer">
+        Xem đáp án &amp; lời giải
+      </button>
+      <button id="nextBtn" type="button" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-sm font-medium bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 disabled:opacity-40 disabled:cursor-not-allowed transition-opacity cursor-pointer">
+        Tiếp theo →
+      </button>
+    </footer>
+  </div>
+
+  <script>
+    const VIDEOS = [
+      {
+        id: 'v1',
+        title: 'Đề thi Gsat samsung 2017 - Đề 01 P1 (sách cẩm nang Gsat samsung 2017)',
+        channel: 'KT KT',
+        url: 'https://www.youtube.com/watch?v=Rq2O4bs0ank',
+        lang: 'Tiếng Việt'
+      },
+      {
+        id: 'v2',
+        title: 'Gsat Samsung 2017 đề 02 phần 2 (Sách cẩm nang Gsat samsung 2017)',
+        channel: 'KT KT',
+        url: 'https://www.youtube.com/watch?v=Dva2XPZIY3U',
+        lang: 'Tiếng Việt'
+      },
+      {
+        id: 'v3',
+        title: '2025 삼성 GSAT 실전모의고사 — 추리 문제 완벽 대비하기',
+        channel: '해커스잡·공기업 (Phúc Trí Huân)',
+        url: 'https://www.youtube.com/watch?v=zWRjRjeIAlI',
+        lang: 'Tiếng Hàn (đã dịch)'
+      },
+      {
+        id: 'v4',
+        title: '2025 삼성 GSAT 수리 — 응용계산 출제 경향 완벽 분석',
+        channel: '해커스잡·공기업 (Kim So-won)',
+        url: 'https://www.youtube.com/watch?v=kmvVeEyxw_U',
+        lang: 'Tiếng Hàn (đã dịch)'
+      }
+    ];
+
+    const QUESTIONS = [
+      {
+        num: 1,
+        category: 'Quy luật dãy số',
+        videoId: 'v1',
+        timestamp: '02:30',
+        videoUrl: 'https://www.youtube.com/watch?v=Rq2O4bs0ank&t=150s',
+        title: 'Tìm phần còn thiếu trong tổ hợp bảng số 5×5',
+        prompt: 'Quan sát quy luật theo từng hàng ngang trong bảng số 5×5 dưới đây. Hãy tìm cụm 5 số điền vào các ô đánh dấu [?] (gồm: Hàng 3 cột 3, Hàng 3 cột 5 / Hàng 4 cột 2, Hàng 4 cột 4 / Hàng 5 cột 2).',
+        visualType: 'matrix5x5',
+        options: [
+          { key: 'A', label: 'Hình A: (49, 47) / (49, 48) / (48)' },
+          { key: 'B', label: 'Hình B: (46, 48) / (48, 49) / (49)' },
+          { key: 'C', label: 'Hình C: (49, 48) / (48, 49) / (47)' },
+          { key: 'D', label: 'Hình D: (48, 47) / (48, 49) / (49)' }
+        ],
+        answer: 'D',
+        steps: [
+          'Xét quy luật theo từng hàng ngang từ trái sang phải ở Hàng 1 và Hàng 2: <strong>+1, −2, +3, −4</strong>.',
+          'Kiểm tra Hàng 1: 50 (+1)→ 51 (−2)→ 49 (+3)→ 52 (−4)→ 48. Kiểm tra Hàng 2: 46 (+1)→ 47 (−2)→ 45 (+3)→ 48 (−4)→ 44.',
+          'Áp dụng cho Hàng 3: 50 − 2 = <strong>48</strong> (cột 3), 51 − 4 = <strong>47</strong> (cột 5).',
+          'Áp dụng cho Hàng 4: 47 + 1 = <strong>48</strong> (cột 2), 46 + 3 = <strong>49</strong> (cột 4).',
+          'Áp dụng cho Hàng 5: 48 + 1 = <strong>49</strong> (cột 2). Ghép 5 số tìm được khớp chính xác với <strong>D. Hình D</strong>.'
+        ]
+      },
+      {
+        num: 2,
+        category: 'Toán / Số học',
+        videoId: 'v2',
+        timestamp: '06:22',
+        videoUrl: 'https://www.youtube.com/watch?v=Dva2XPZIY3U&t=382s',
+        title: 'Tính nhanh biểu thức số học',
+        prompt: 'Phép tính nào dưới đây <strong>không bằng 100</strong>?',
+        visualType: null,
+        options: [
+          { key: 'A', label: '47 9/16 + 52 7/16' },
+          { key: 'B', label: '12² − 70 + (2 × 13)' },
+          { key: 'C', label: '3² + 4² + 5² + 6² + 64 − 56' },
+          { key: 'D', label: '100 × (13/17) ÷ (26/34)' }
+        ],
+        answer: 'C',
+        steps: [
+          '<strong>A:</strong> (47 + 52) + (9/16 + 7/16) = 99 + 1 = <strong>100</strong>.',
+          '<strong>B:</strong> 144 − 70 + 26 = 74 + 26 = <strong>100</strong>.',
+          '<strong>D:</strong> 100 × (13/17) × (34/26) = 100 × (13/17) × (17/13) = <strong>100</strong>.',
+          '<strong>C:</strong> 9 + 16 + 25 + 36 + 64 − 56 = 86 + 8 = <strong>94 ≠ 100</strong>. Vậy chọn <strong>C</strong>.'
+        ]
+      },
+      {
+        num: 3,
+        category: 'Suy luận Logic',
+        videoId: 'v2',
+        timestamp: '13:17',
+        videoUrl: 'https://www.youtube.com/watch?v=Dva2XPZIY3U&t=797s',
+        title: 'Bài toán thật / giả với 5 nghi phạm',
+        prompt: 'Có 5 nghi phạm đang được thẩm vấn. Trong 5 lời khai chỉ có đúng <strong>3 người nói sự thật</strong>. Hãy xác định ai là kẻ ăn trộm?',
+        visualType: 'suspects',
+        options: [
+          { key: 'A', label: 'Nghi phạm A' },
+          { key: 'B', label: 'Nghi phạm B' },
+          { key: 'C', label: 'Nghi phạm C' },
+          { key: 'D', label: 'Nghi phạm D' },
+          { key: 'E', label: 'Nghi phạm E' }
+        ],
+        answer: 'E',
+        steps: [
+          'Nhận thấy lời khai của <strong>A</strong> ("D là kẻ ăn trộm") và <strong>D</strong> ("A đang nói dối") mâu thuẫn nhau → có đúng 1 người đúng, 1 người sai.',
+          'Giả sử <strong>A nói thật</strong> → D là kẻ ăn trộm → B, C, E đều nói thật → tổng cộng có 4 người nói thật (mâu thuẫn giả thiết chỉ có 3 → loại).',
+          'Do đó <strong>A nói sai</strong> (D vô tội) và <strong>D nói thật</strong>. Trong 3 người còn lại (B, C, E) phải có 2 người đúng và 1 người sai.',
+          'Giả sử <strong>B nói sai</strong> → B là kẻ ăn trộm → E ("B nói thật") cũng sai → có tới 3 người sai (A, B, E) → loại.',
+          'Vậy <strong>B nói thật</strong> và <strong>E nói thật</strong>. Người duy nhất nói sai còn lại là <strong>C</strong> ("Đó không phải là E" là sai) → <strong>E là kẻ ăn trộm</strong>.'
+        ]
+      },
+      {
+        num: 4,
+        category: 'Hình không gian & Biểu tượng',
+        videoId: 'v2',
+        timestamp: '27:52',
+        videoUrl: 'https://www.youtube.com/watch?v=Dva2XPZIY3U&t=1672s',
+        title: 'Phân giải hình lập phương từ mạng phẳng',
+        prompt: 'Cho mạng hình trải phẳng của một khối lập phương như hình vẽ. Hãy tìm hình lập phương duy nhất có thể gập ra từ mạng này.',
+        visualType: 'cubenet',
+        note: 'Gợi ý: Đề gốc trong video hiển thị 5 khối lập phương 3D (A–E). Bạn có thể mở đúng mốc 27:52 trong video để quan sát trực quan 5 đáp án 3D.',
+        options: [
+          { key: 'A', label: 'Hình lập phương A (trong video)' },
+          { key: 'B', label: 'Hình lập phương B (trong video)' },
+          { key: 'C', label: 'Hình lập phương C (trong video)' },
+          { key: 'D', label: 'Hình lập phương D (trong video)' },
+          { key: 'E', label: 'Hình lập phương E (mặt tròn trắng – gạch chéo – tam giác đúng chiều)' }
+        ],
+        answer: 'E',
+        steps: [
+          'Xác định 3 cặp mặt đối diện nhau trên mạng phẳng (không bao giờ xuất hiện đồng thời trên cùng một góc nhìn 3D):',
+          '• <strong>Mặt tròn trắng</strong> đối diện <strong>mặt chấm đen</strong>.',
+          '• <strong>Mặt gạch chéo</strong> đối diện <strong>mặt kẻ sọc đứng đôi</strong>.',
+          '• <strong>Mặt tam giác</strong> đối diện <strong>mặt ô vuông 2×2</strong>.',
+          'Loại A, B, C, D vì chứa cặp mặt đối diện cùng xuất hiện hoặc sai chiều xoay của tam giác / gạch chéo khi gập lại. Chỉ <strong>E</strong> hợp lệ.'
+        ]
+      },
+      {
+        num: 5,
+        category: 'Hình không gian & Biểu tượng',
+        videoId: 'v2',
+        timestamp: '32:36',
+        videoUrl: 'https://www.youtube.com/watch?v=Dva2XPZIY3U&t=1956s',
+        title: 'Quy luật chuyển tiếp biểu tượng vào vòng tròn trung tâm (1)',
+        prompt: 'Bốn vòng tròn nhỏ xung quanh chuyển các biểu tượng vào vòng tròn trung tâm theo số lần xuất hiện ở bên ngoài. Tìm hình đúng xuất hiện tại vòng tròn trung tâm.',
+        visualType: 'symbolRules',
+        note: 'Mở mốc 32:36 – 33:55 trong video để đối chiếu 4 vòng tròn gốc và 5 hình đáp án A–E.',
+        options: [
+          { key: 'A', label: 'Hình A (trong video)' },
+          { key: 'B', label: 'Hình B (trong video)' },
+          { key: 'C', label: 'Hình C (gồm tam giác lớn, chấm đen ở tâm và elip)' },
+          { key: 'D', label: 'Hình D (trong video)' },
+          { key: 'E', label: 'Hình E (trong video)' }
+        ],
+        answer: 'C',
+        steps: [
+          'Đếm tần suất từng biểu tượng ở 4 vòng tròn bên ngoài:',
+          '• <strong>Vòng tròn nhỏ rỗng ở đỉnh</strong>: 4 lần → <strong>KHÔNG</strong> chuyển tiếp.',
+          '• <strong>Chấm đen nhỏ ở đáy</strong>: 4 lần → <strong>KHÔNG</strong> chuyển tiếp.',
+          '• <strong>Tam giác lớn</strong>: 3 lần → <strong>chắc chắn</strong> chuyển tiếp.',
+          '• <strong>Chấm đen ở tâm</strong>: 3 lần → <strong>chắc chắn</strong> chuyển tiếp.',
+          '• <strong>Hình elip</strong> &amp; <strong>tròn dấu cộng bên phải</strong>: 2 lần → <strong>có thể</strong> chuyển tiếp.',
+          'Loại A, B, D, E vì chứa ký hiệu xuất hiện 4 lần hoặc thiếu ký hiệu bắt buộc (3 lần). Chỉ <strong>C</strong> thỏa mãn.'
+        ]
+      },
+      {
+        num: 6,
+        category: 'Hình không gian & Biểu tượng',
+        videoId: 'v2',
+        timestamp: '40:23',
+        videoUrl: 'https://www.youtube.com/watch?v=Dva2XPZIY3U&t=2423s',
+        title: 'Quy luật biến đổi hình tròn 4 phần',
+        prompt: 'Quan sát hình tròn mẫu biến đổi thành hình kết quả. Áp dụng cùng quy luật đó lên hình tròn chia 8 múi có nét chữ L đậm ở góc dưới-phải.',
+        visualType: 'circleTransform',
+        options: [
+          { key: 'A', label: 'Nét đậm nằm ở góc trên-phải' },
+          { key: 'B', label: 'Nét đậm hình chữ L ngược ở góc trên-trái' },
+          { key: 'C', label: 'Nét đậm nằm ở góc dưới-trái' },
+          { key: 'D', label: 'Nét đậm vẫn giữ ở góc dưới-phải' },
+          { key: 'E', label: 'Nét đậm nằm đối xứng qua tâm ở cả 2 phía' }
+        ],
+        answer: 'B',
+        steps: [
+          'Tìm quy luật từ hình mẫu: <strong>nửa trên và nửa dưới đổi chỗ cho nhau</strong>.',
+          'Nửa trên khi chuyển xuống dưới: <strong>giữ nguyên</strong> trái–phải (chấm đen bên trái, vòng tròn trắng bên phải).',
+          'Nửa dưới khi chuyển lên trên: <strong>đổi chỗ trái ↔ phải</strong> (gạch dọc từ phải sang trái, gạch ngang từ trái sang phải).',
+          'Áp dụng lên hình hỏi (nét đậm ở dưới-phải): đưa lên nửa trên rồi lật trái ↔ phải → nét đậm chuyển thành <strong>chữ L ngược ở góc trên-trái</strong>. Đáp án đúng là <strong>B</strong>.'
+        ]
+      },
+      {
+        num: 7,
+        category: 'Suy luận Logic',
+        videoId: 'v3',
+        timestamp: '02:18',
+        videoUrl: 'https://www.youtube.com/watch?v=zWRjRjeIAlI&t=138s',
+        title: 'Mã hóa chuỗi ký tự qua các toán tử ký hiệu',
+        prompt: 'Mỗi ký hiệu biểu thị một quy tắc thay đổi chữ cái/chữ số được suy ra từ ví dụ trong đề. Hãy tìm kết quả thay cho dấu <strong>?</strong> trong chuỗi: <code>GSA1 → □ → ▲ → ♣ → ?</code>',
+        visualType: 'cipherRules',
+        options: [
+          { key: '①', label: 'HV6D' },
+          { key: '②', label: 'VH6D' },
+          { key: '③', label: 'HVD6' },
+          { key: '④', label: 'VHD6' },
+          { key: '⑤', label: '3BJW' }
+        ],
+        answer: '④',
+        steps: [
+          'Gộp hai phép biến đổi không làm đảo vị trí là <strong>□</strong> <code>(0, +1, 0, +1)</code> và <strong>▲</strong> <code>(+1, +2, +3, +4)</code>.',
+          'Tổng độ dịch chuyển trên từng vị trí là: <code>(+1, +3, +3, +5)</code>.',
+          'Áp dụng vào <strong>GSA1</strong>: G+1=<strong>H</strong>, S+3=<strong>V</strong>, A+3=<strong>D</strong>, 1+5=<strong>6</strong> → thu được <code>HVD6</code>.',
+          'Áp dụng phép <strong>♣</strong> (đảo vị trí 1 và 2): <code>HVD6</code> → <strong><code>VHD6</code></strong>. Chọn <strong>④</strong>.'
+        ]
+      },
+      {
+        num: 8,
+        category: 'Đọc hiểu / Ngôn ngữ',
+        videoId: 'v3',
+        timestamp: '08:30',
+        videoUrl: 'https://www.youtube.com/watch?v=zWRjRjeIAlI&t=510s',
+        title: 'Sắp xếp đoạn văn: Thuyết địa tâm & nhật tâm',
+        prompt: 'Hãy sắp xếp 4 đoạn văn (A), (B), (C), (D) dưới đây theo đúng trình tự lịch sử và mạch lập luận logic:',
+        visualType: 'paragraphs',
+        visualData: [
+          ['(A)', 'Tiếp theo đó, Copernicus tổng hợp các quan sát và tính toán cả đời, xuất bản cuốn <em>Về chuyển động quay của các thiên cầu</em> năm 1543. Ông chuyển tâm vũ trụ từ Trái Đất sang Mặt Trời, đặt nghi vấn căn bản đối với mô hình địa tâm suốt 1500 năm.'],
+          ['(B)', 'Galilei dùng kính viễn vọng xác nhận các pha sao Kim làm lung lay thuyết địa tâm; Kepler chỉ ra quỹ đạo hành tinh là elip. Cuối cùng, khi Newton đưa ra định luật vạn vật hấp dẫn, thuyết nhật tâm hoàn thiện về toán học và vật lý.'],
+          ['(C)', 'Tuy nhiên, khi độ chính xác quan sát tăng cao, sai số của phép tính quỹ đạo kiểu Ptolemaios bộc lộ rõ. Copernicus đưa ra giả thuyết đơn giản rằng Trái Đất tự quay và quay quanh Mặt Trời, giải thích hiện tượng nghịch hành tự nhiên hơn.'],
+          ['(D)', 'Từ sau thời Hy Lạp cổ đại, con người tin Trái Đất nằm ở chính giữa thiên cầu. Ptolemaios ở Alexandria hệ thống hóa thuyết địa tâm bằng mô hình gồm các vòng tròn ngoại luân chuyển động trên vòng tròn lệch tâm.']
+        ],
+        options: [
+          { key: '①', label: '(B) − (A) − (C) − (D)' },
+          { key: '②', label: '(B) − (C) − (A) − (D)' },
+          { key: '③', label: '(D) − (A) − (B) − (C)' },
+          { key: '④', label: '(D) − (A) − (C) − (B)' },
+          { key: '⑤', label: '(D) − (C) − (A) − (B)' }
+        ],
+        answer: '⑤',
+        steps: [
+          'Đoạn <strong>(D)</strong> mở đầu bối cảnh thời Hy Lạp cổ đại và mô hình địa tâm của Ptolemaios → phải đứng đầu tiên.',
+          'Đoạn <strong>(C)</strong> mở bằng từ nối <em>"Tuy nhiên..."</em>, chỉ ra sai số của mô hình Ptolemaios và nêu giả thuyết ban đầu của Copernicus → nối ngay sau (D).',
+          'Đoạn <strong>(A)</strong> mở bằng <em>"Tiếp theo đó, Copernicus..."</em>, nói về việc xuất bản cuốn sách năm 1543 → nối sau (C).',
+          'Đoạn <strong>(B)</strong> tổng kết đóng góp sau Copernicus (Galilei → Kepler → Newton hoàn thiện thuyết nhật tâm) → đứng cuối cùng. Đáp án: <strong>⑤ (D) − (C) − (A) − (B)</strong>.'
+        ]
+      },
+      {
+        num: 9,
+        category: 'Toán / Số học',
+        videoId: 'v4',
+        timestamp: '04:01',
+        videoUrl: 'https://www.youtube.com/watch?v=kmvVeEyxw_U&t=241s',
+        title: 'Bài toán tỉ lệ tăng trưởng doanh thu',
+        prompt: 'Tổng doanh thu năm ngoái của công ty A và B là <strong>145 tỷ won</strong>. Năm nay, doanh thu công ty A tăng <strong>30%</strong>, công ty B tăng <strong>40%</strong>. Biết tổng doanh thu năm nay tăng thêm <strong>50 tỷ won</strong> so với năm ngoái. Hỏi doanh thu năm nay của công ty A tăng thêm bao nhiêu tỷ won?',
+        visualType: 'statCards',
+        visualData: [
+          { label: 'Tổng năm ngoái', value: '145 tỷ', color: '' },
+          { label: 'Công ty A tăng', value: '+30%', color: 'var(--primary)' },
+          { label: 'Công ty B tăng', value: '+40%', color: 'var(--accent)' },
+          { label: 'Tổng mức tăng', value: '+50 tỷ', color: 'var(--success)' }
+        ],
+        options: [
+          { key: '①', label: '20 tỷ won' },
+          { key: '②', label: '24 tỷ won' },
+          { key: '③', label: '26 tỷ won' },
+          { key: '④', label: '30 tỷ won' },
+          { key: '⑤', label: '32 tỷ won' }
+        ],
+        answer: '②',
+        steps: [
+          'Tỉ lệ tăng trưởng: A = 30% = <code>3/10</code>, B = 40% = <code>4/10</code>, chung cả 2 công ty = <code>50/145 = 10/29</code>.',
+          'Quy đồng mẫu chung <strong>290</strong>: A = <code>87/290</code>, B = <code>116/290</code>, trung bình = <code>100/290</code>.',
+          'Độ lệch so với mức trung bình: |87 − 100| = 13 và |116 − 100| = 16 → tỉ lệ doanh thu năm ngoái <strong>A : B = 16 : 13</strong> (tổng 29 phần).',
+          'Doanh thu năm ngoái của A = 145 × (16/29) = 5 × 16 = <strong>80 tỷ won</strong>.',
+          'Mức tăng của A năm nay = 80 × 30% = <strong>24 tỷ won</strong>. Chọn <strong>②</strong>.'
+        ]
+      },
+      {
+        num: 10,
+        category: 'Toán / Tổ hợp & Xác suất',
+        videoId: 'v4',
+        timestamp: '11:21',
+        videoUrl: 'https://www.youtube.com/watch?v=kmvVeEyxw_U&t=681s',
+        title: 'Bài toán đếm & tổ hợp (biến cố đối)',
+        prompt: 'Jiyoung có tổng cộng <strong>9 món đồ ăn</strong> gồm: 5 chiếc bánh quy khác nhau, 3 viên sô-cô-la khác nhau và 1 viên kẹo. Khi chọn ăn ngẫu nhiên <strong>4 món</strong>, có bao nhiêu trường hợp ăn <strong>ít nhất 1 viên sô-cô-la</strong>?',
+        visualType: 'statCards',
+        visualData: [
+          { label: 'Bánh quy', value: '5 chiếc', color: '' },
+          { label: 'Sô-cô-la', value: '3 viên', color: 'var(--primary)' },
+          { label: 'Kẹo', value: '1 viên', color: '' },
+          { label: 'Số món chọn', value: '4 món', color: 'var(--success)' }
+        ],
+        options: [
+          { key: '①', label: '102 trường hợp' },
+          { key: '②', label: '105 trường hợp' },
+          { key: '③', label: '108 trường hợp' },
+          { key: '④', label: '111 trường hợp' },
+          { key: '⑤', label: '114 trường hợp' }
+        ],
+        answer: '④',
+        steps: [
+          'Áp dụng <strong>nguyên lý phần bù</strong> (tổng số cách − số cách không có sô-cô-la).',
+          'Tổng số cách chọn 4 món bất kỳ từ 9 món: <code>C(9, 4) = (9 × 8 × 7 × 6) / 24 = 126</code> trường hợp.',
+          'Số cách chọn 4 món <strong>không có sô-cô-la</strong> (chỉ chọn trong 5 bánh quy + 1 kẹo = 6 món): <code>C(6, 4) = C(6, 2) = (6 × 5) / 2 = 15</code> trường hợp.',
+          'Số trường hợp có ít nhất 1 viên sô-cô-la: <code>126 − 15 = 111</code> trường hợp. Chọn <strong>④</strong>.'
+        ]
+      },
+      {
+        num: 11,
+        category: 'Hình không gian & Biểu tượng',
+        videoId: 'v2',
+        timestamp: '04:15',
+        videoUrl: 'https://www.youtube.com/watch?v=Dva2XPZIY3U&t=255s',
+        title: 'Gập hình lập phương chữ cái E – A – N – P – L – ⊥ (Câu 27)',
+        prompt: 'Tìm hình lập phương duy nhất có thể gập ra từ mạng chữ thập gồm cột dọc <code>E – A – N</code> và hàng ngang qua A là <code>⊥ – A – P(ngược) – L</code>.',
+        visualType: 'cubenetEAN',
+        note: 'Mở mốc 04:15 trong video để đối chiếu chiều 3D của 5 phương án A–E (tiêu đề slide gốc bị ghi nhầm "Đề 01").',
+        options: [
+          { key: 'A', label: 'Hình lập phương A (sai hướng ký tự — bị loại)' },
+          { key: 'B', label: 'Hình lập phương B (sai mặt kề — bị loại)' },
+          { key: 'C', label: 'Hình lập phương C (P-ngược, L, E khớp đúng chiều)' },
+          { key: 'D', label: 'Hình lập phương D (sai hướng — bị loại)' },
+          { key: 'E', label: 'Hình lập phương E (sai hướng — bị loại)' }
+        ],
+        answer: 'C',
+        steps: [
+          'Đưa mặt <code>⊥</code> sang bên trái mặt <code>A</code> để tạo mạng chữ thập chuẩn: <code>E</code> (trên), <code>N</code> (dưới), <code>⊥</code> (trái), <code>A</code> (giữa), <code>P(ngược)</code> (phải), <code>L</code> (ngoài cùng).',
+          'Ba cặp mặt đối diện nhau: <strong>E ↔ N</strong>, <strong>⊥ ↔ P(ngược)</strong>, <strong>A ↔ L</strong>.',
+          'Đối chiếu chiều các ký tự khi gập 3D: loại A, B, D, E do sai hướng ký tự hoặc vị trí mặt kề. Chỉ <strong>C</strong> (<code>P-ngược</code>, <code>L</code>, <code>E</code>) khớp đúng chiều.'
+        ]
+      },
+      {
+        num: 12,
+        category: 'Toán / Số học',
+        videoId: 'v2',
+        timestamp: '07:45',
+        videoUrl: 'https://www.youtube.com/watch?v=Dva2XPZIY3U&t=465s',
+        title: 'Hệ phương trình giá hoa quả (Câu 29)',
+        prompt: 'Tại một cửa hàng bán hoa quả, <strong>6 quả dứa và 8 quả xoài</strong> giá <strong>200k</strong>; <strong>5 quả dứa và 10 quả xoài</strong> giá <strong>190k</strong>. Hỏi giá mỗi quả dứa và mỗi quả xoài là bao nhiêu?',
+        visualType: 'statCards',
+        visualData: [
+          { label: 'Lần mua 1', value: '6 dứa + 8 xoài', color: '' },
+          { label: 'Thành tiền 1', value: '200k', color: 'var(--primary)' },
+          { label: 'Lần mua 2', value: '5 dứa + 10 xoài', color: '' },
+          { label: 'Thành tiền 2', value: '190k', color: 'var(--accent)' }
+        ],
+        options: [
+          { key: 'A', label: 'Dứa 22k/quả và xoài 8,5k/quả' },
+          { key: 'B', label: 'Dứa 24k/quả và xoài 7k/quả' },
+          { key: 'C', label: 'Dứa 25k/quả và xoài 6,5k/quả' },
+          { key: 'D', label: 'Dứa 26k/quả và xoài 5,5k/quả' }
+        ],
+        answer: 'B',
+        steps: [
+          'Gọi giá mỗi quả dứa là <code>X</code> (k), mỗi quả xoài là <code>Y</code> (k).',
+          'Ta có hệ phương trình: <code>6X + 8Y = 200</code> và <code>5X + 10Y = 190</code>.',
+          'Chia phương trình (2) cho 5: <code>X + 2Y = 38</code> → nhân 4 được <code>4X + 8Y = 152</code>.',
+          'Lấy phương trình (1) trừ phương trình vừa có: <code>2X = 48</code> → <strong>X = 24k</strong>.',
+          'Thay vào <code>X + 2Y = 38</code> → <code>2Y = 14</code> → <strong>Y = 7k</strong>. Vậy dứa <strong>24k/quả</strong>, xoài <strong>7k/quả</strong>.'
+        ]
+      },
+      {
+        num: 13,
+        category: 'Hình không gian & Biểu tượng',
+        videoId: 'v2',
+        timestamp: '09:40',
+        videoUrl: 'https://www.youtube.com/watch?v=Dva2XPZIY3U&t=580s',
+        title: 'Ma trận 4×4 chấm tròn đen và trắng (Câu 30)',
+        prompt: 'Hãy tìm mảnh hình còn thiếu (mảnh 3 ô hình chữ L bị khuyết ở hàng 3–4, cột 2–3) trong lưới 4×4 các chấm tròn đen <code>●</code> và trắng <code>○</code>.',
+        visualType: 'statCards',
+        visualData: [
+          { label: 'Quy luật hàng', value: '7○ và 7●', color: 'var(--primary)' },
+          { label: 'Quy luật cột', value: '7○ và 7●', color: 'var(--primary)' },
+          { label: 'Hàng 3 đã có', value: '3○ và 2●', color: 'var(--accent)' },
+          { label: '2 ô hàng 3 thiếu', value: '4○ và 5●', color: 'var(--success)' }
+        ],
+        note: 'Mở mốc 09:40 trong video để quan sát ma trận 4×4 đầy đủ và 4 mảnh ghép A–D.',
+        options: [
+          { key: 'A', label: 'Mảnh ghép A (trong video)' },
+          { key: 'B', label: 'Mảnh ghép B (trong video)' },
+          { key: 'C', label: 'Mảnh ghép C (trong video)' },
+          { key: 'D', label: 'Mảnh ghép D: (3,2)=1○4●, (3,3)=2○1●, (4,2)=3○1●' }
+        ],
+        answer: 'D',
+        steps: [
+          'Nhận diện quy luật bất biến: tổng số chấm trên <strong>mỗi hàng và mỗi cột</strong> đều bằng <strong>7○ và 7●</strong>.',
+          'Đếm riêng hàng 3: cột 1 có <code>1○ 1●</code>, cột 4 có <code>2○ 1●</code> → tổng có sẵn <code>3○ 2●</code>.',
+          'Phần thiếu tại 2 ô (3,2) và (3,3) phải bù cho đủ 7○ và 7● mỗi hàng/cột.',
+          'Đối chiếu từng mảnh ghép với cả tổng hàng lẫn tổng cột → chỉ <strong>D</strong> thỏa mãn.'
+        ]
+      },
+      {
+        num: 14,
+        category: 'Quy luật dãy số',
+        videoId: 'v2',
+        timestamp: '15:10',
+        videoUrl: 'https://www.youtube.com/watch?v=Dva2XPZIY3U&t=910s',
+        title: 'Tìm số còn thiếu trong 4 hình tròn chia 3 phần (Câu 33)',
+        prompt: 'Quan sát 3 hình tròn mẫu (mỗi hình gồm 3 phần: Trên / Trái / Phải). Hãy tìm số thích hợp thay cho dấu <strong>?</strong> ở hình thứ 4.',
+        visualType: 'fourCirclesNum',
+        options: [
+          { key: 'A', label: '2' },
+          { key: 'B', label: '3' },
+          { key: 'C', label: '4' },
+          { key: 'D', label: '6' }
+        ],
+        answer: 'B',
+        steps: [
+          'Tìm quy luật trên từng hình tròn: <strong>(Trên + Trái) ÷ 3 = Phải</strong>.',
+          'Hình 1: <code>(7 + 5) ÷ 3 = 12 ÷ 3 = 4</code> ✓',
+          'Hình 2: <code>(9 + 6) ÷ 3 = 15 ÷ 3 = 5</code> ✓',
+          'Hình 3: <code>(12 + 15) ÷ 3 = 27 ÷ 3 = 9</code> ✓',
+          'Áp dụng cho Hình 4: <code>(6 + ?) ÷ 3 = 3</code> → <code>6 + ? = 9</code> → <strong>? = 3</strong>.'
+        ]
+      },
+      {
+        num: 15,
+        category: 'Toán / Tổ hợp & Xác suất',
+        videoId: 'v2',
+        timestamp: '16:36',
+        videoUrl: 'https://www.youtube.com/watch?v=Dva2XPZIY3U&t=996s',
+        title: 'Xác suất lấy được ít nhất 1 quả bóng số lẻ (Câu 34)',
+        prompt: 'Có 2 túi, mỗi túi chứa 6 quả bóng. Túi 1 đánh số từ <strong>1–6</strong>, túi 2 đánh số từ <strong>7–12</strong>. Lấy ngẫu nhiên ở mỗi túi 1 quả bóng. Tìm xác suất để lấy được <strong>ít nhất 1 quả bóng đánh số lẻ</strong>.',
+        visualType: 'statCards',
+        visualData: [
+          { label: 'Túi 1 (1–6)', value: '3 chẵn, 3 lẻ', color: '' },
+          { label: 'Túi 2 (7–12)', value: '3 chẵn, 3 lẻ', color: '' },
+          { label: 'Mỗi lần lấy', value: 'P(lẻ) = 1/2', color: 'var(--primary)' },
+          { label: 'Số trường hợp', value: '4 khả năng', color: 'var(--accent)' }
+        ],
+        options: [
+          { key: 'A', label: '1/4 (25%)' },
+          { key: 'B', label: '1/2 (50%)' },
+          { key: 'C', label: '2/3 (≈66,7%)' },
+          { key: 'D', label: '3/4 (75%)' }
+        ],
+        answer: 'D',
+        steps: [
+          'Mỗi túi đều có đúng 3 số chẵn và 3 số lẻ → xác suất lấy lẻ hoặc chẵn ở mỗi túi đều là <code>1/2</code>.',
+          'Liệt kê 4 trường hợp đồng khả năng: <code>(Chẵn, Chẵn)</code>, <code>(Chẵn, Lẻ)</code>, <code>(Lẻ, Chẵn)</code>, <code>(Lẻ, Lẻ)</code>.',
+          'Có 3/4 trường hợp xuất hiện ít nhất 1 quả số lẻ (hoặc dùng biến cố đối: <code>1 − 1/2 × 1/2 = 3/4</code>).',
+          'Đáp án đúng là <strong>3/4 (75%)</strong>.'
+        ]
+      },
+      {
+        num: 16,
+        category: 'Hình không gian & Biểu tượng',
+        videoId: 'v2',
+        timestamp: '19:12',
+        videoUrl: 'https://www.youtube.com/watch?v=Dva2XPZIY3U&t=1152s',
+        title: 'Quy luật chuyển tiếp biểu tượng vào vòng tròn trung tâm (2) (Câu 35)',
+        prompt: 'Cho 4 vòng tròn nhỏ chuyển các biểu tượng đồng nhất vào vòng tròn trung tâm. Quy tắc: <strong>1 lần → chuyển</strong>; <strong>2 lần → có thể chuyển</strong>; <strong>3 lần → chuyển</strong>; <strong>4 lần → không chuyển</strong>. Tìm hình xuất hiện tại trung tâm.',
+        visualType: 'statCards',
+        visualData: [
+          { label: 'Chấm trắng đáy', value: '4 lần (loại)', color: 'var(--error)' },
+          { label: 'Thân đứng & trái', value: '3 lần (bắt buộc)', color: 'var(--success)' },
+          { label: 'Đỉnh & phải', value: '2 lần (có thể)', color: 'var(--warning)' }
+        ],
+        note: 'Câu khác với Câu 5 (Câu 43 gốc). Mở mốc 19:12 trong video để quan sát 4 vòng tròn ngoài và 5 phương án A–E.',
+        options: [
+          { key: 'A', label: 'Hình A (trong video)' },
+          { key: 'B', label: 'Hình B (trong video)' },
+          { key: 'C', label: 'Hình C (trong video)' },
+          { key: 'D', label: 'Hình D (đủ biểu tượng 3 lần, loại biểu tượng 4 lần)' },
+          { key: 'E', label: 'Hình E (trong video)' }
+        ],
+        answer: 'D',
+        steps: [
+          'Chấm trắng ở đáy <code>○</code> xuất hiện <strong>4 lần</strong> → <strong>KHÔNG</strong> chuyển tiếp.',
+          'Biểu tượng thân đứng và thanh ngang/chấm đen bên trái xuất hiện <strong>3 lần</strong> → <strong>chắc chắn</strong> chuyển tiếp.',
+          'Chấm đen ở đỉnh <code>●</code> và chấm trắng bên phải xuất hiện <strong>2 lần</strong> → <strong>có thể</strong> chuyển tiếp.',
+          'Kết hợp các phần bắt buộc (3 lần) và loại bỏ phần 4 lần, chỉ phương án <strong>D</strong> thỏa mãn.'
+        ]
+      },
+      {
+        num: 17,
+        category: 'Toán / Số học',
+        videoId: 'v2',
+        timestamp: '20:55',
+        videoUrl: 'https://www.youtube.com/watch?v=Dva2XPZIY3U&t=1255s',
+        title: 'Mẹo giải nhanh bài toán cá sọc vằn (Câu 36)',
+        prompt: 'Trong bể có <strong>25 con cá sọc vằn</strong>. Mỗi con cá đực có <strong>15 sọc vằn</strong>, mỗi con cá cái có <strong>45 sọc vằn</strong>. Nếu lấy <strong>2/3 số cá cái</strong> ra khỏi bể thì trong bể còn lại bao nhiêu sọc vằn?',
+        visualType: 'statCards',
+        visualData: [
+          { label: 'Tổng số cá', value: '25 con', color: '' },
+          { label: 'Cá đực', value: '15 sọc/con', color: 'var(--primary)' },
+          { label: 'Cá cái', value: '45 sọc/con', color: 'var(--accent)' },
+          { label: 'Lấy ra', value: '2/3 cá cái', color: 'var(--error)' }
+        ],
+        options: [
+          { key: 'A', label: '325 sọc vằn' },
+          { key: 'B', label: '350 sọc vằn' },
+          { key: 'C', label: '375 sọc vằn' },
+          { key: 'D', label: '425 sọc vằn' }
+        ],
+        answer: 'C',
+        steps: [
+          'Nhận xét tinh ý: <code>15 = (1/3) × 45</code>.',
+          'Số sọc vằn của <code>1/3</code> số cá cái còn lại đúng bằng việc <em>giữ nguyên cả 25 con cá trong bể</em> nhưng mỗi con cá cái chỉ giữ lại <code>1/3</code> số sọc vằn của nó.',
+          'Khi đó mỗi con cá cái tương đương <code>(1/3) × 45 = 15 sọc vằn</code> — bằng đúng số sọc vằn của một con cá đực.',
+          'Tổng số sọc vằn còn lại trong bể: <code>25 × 15 = 375 sọc vằn</code>.'
+        ]
+      },
+      {
+        num: 18,
+        category: 'Toán / Số học',
+        videoId: 'v2',
+        timestamp: '23:12',
+        videoUrl: 'https://www.youtube.com/watch?v=Dva2XPZIY3U&t=1392s',
+        title: 'Bài toán cân đòn — cân bằng mô-men lực (Câu 37)',
+        prompt: 'Hãy tìm khối lượng cần đặt tại dấu <strong>?</strong> để thanh cân đòn ở trạng thái cân bằng (bên trái: <code>8 kg</code> cách 4 vạch, <code>?</code> cách 7 vạch; bên phải: <code>7 kg</code> cách 3 vạch, <code>10 kg</code> cách 6 vạch).',
+        visualType: 'leverBalance',
+        options: [
+          { key: 'A', label: '5 kg' },
+          { key: 'B', label: '6 kg' },
+          { key: 'C', label: '7 kg' },
+          { key: 'D', label: '8 kg' }
+        ],
+        answer: 'C',
+        steps: [
+          'Điều kiện cân bằng mô-men lực quanh điểm tựa: <code>Σ(Khối lượng × Cánh tay đòn) trái = phải</code>.',
+          'Vế trái: <code>7 × ? + 4 × 8 = 7 × ? + 32</code>.',
+          'Vế phải: <code>3 × 7 + 6 × 10 = 21 + 60 = 81</code>.',
+          'Suy ra: <code>7 × ? = 81 − 32 = 49</code> → <strong>? = 7 kg</strong>.'
+        ]
+      },
+      {
+        num: 19,
+        category: 'Suy luận Logic',
+        videoId: 'v2',
+        timestamp: '24:42',
+        videoUrl: 'https://www.youtube.com/watch?v=Dva2XPZIY3U&t=1482s',
+        title: 'Định vị trên bảng chữ cái A–Z (1) (Câu 38)',
+        prompt: 'Dựa vào bảng chữ cái A–Z xếp 5 cột dưới đây: <em>"Hãy tìm chữ cái mà <strong>bên phải nó 3 ô</strong> là chữ cái <strong>bên dưới 2 ô</strong> của chữ cái <strong>bên phải chữ H 2 ô</strong>."</em>',
+        visualType: 'alphaGrid',
+        visualData: { start: 'H', answer: 'Q', path: ['H', 'J', 'T', 'Q'] },
+        options: [
+          { key: 'A', label: 'P' },
+          { key: 'B', label: 'Q' },
+          { key: 'C', label: 'R' },
+          { key: 'D', label: 'S' }
+        ],
+        answer: 'B',
+        steps: [
+          'Đọc và lần ngược từ mốc cố định <strong>H (hàng 2, cột 3)</strong>:',
+          '• Bên phải <strong>H</strong> 2 ô → <strong>J (hàng 2, cột 5)</strong>.',
+          '• Bên dưới <strong>J</strong> 2 ô → <strong>T (hàng 4, cột 5)</strong>.',
+          '• Chữ cái mà bên phải nó 3 ô là <strong>T</strong> → lùi trái 3 ô từ T được <strong>Q (hàng 4, cột 2)</strong>.'
+        ]
+      },
+      {
+        num: 20,
+        category: 'Toán / Số học',
+        videoId: 'v2',
+        timestamp: '28:42',
+        videoUrl: 'https://www.youtube.com/watch?v=Dva2XPZIY3U&t=1722s',
+        title: 'Hệ phương trình tổng số tuổi 3 người (Câu 40)',
+        prompt: 'Một gia đình có 3 người A, B, C. Tổng số tuổi của <strong>A và B là 121</strong>; <strong>A và C là 112</strong>; <strong>B và C là 57</strong>. Hãy tính tuổi của mỗi người.',
+        visualType: 'statCards',
+        visualData: [
+          { label: 'A + B', value: '121 tuổi', color: '' },
+          { label: 'A + C', value: '112 tuổi', color: '' },
+          { label: 'B + C', value: '57 tuổi', color: '' },
+          { label: 'A + B + C', value: '?', color: 'var(--primary)' }
+        ],
+        options: [
+          { key: 'A', label: 'A = 88, B = 33, C = 24' },
+          { key: 'B', label: 'A = 86, B = 35, C = 26' },
+          { key: 'C', label: 'A = 90, B = 31, C = 22' },
+          { key: 'D', label: 'A = 84, B = 37, C = 28' }
+        ],
+        answer: 'A',
+        steps: [
+          'Cộng cả 3 phương trình lại: <code>2(A + B + C) = 121 + 112 + 57 = 290</code>.',
+          'Suy ra tổng tuổi cả 3 người: <code>A + B + C = 290 ÷ 2 = 145</code>.',
+          'Tuổi <strong>A</strong> = <code>145 − 57 = 88</code> tuổi.',
+          'Tuổi <strong>B</strong> = <code>145 − 112 = 33</code> tuổi.',
+          'Tuổi <strong>C</strong> = <code>145 − 121 = 24</code> tuổi.'
+        ]
+      },
+      {
+        num: 21,
+        category: 'Toán / Số học',
+        videoId: 'v2',
+        timestamp: '30:05',
+        videoUrl: 'https://www.youtube.com/watch?v=Dva2XPZIY3U&t=1805s',
+        title: 'Đoàn tàu chạy qua đường hầm (Câu 41)',
+        prompt: 'Một đoàn tàu có chiều dài <strong>1/8 km</strong>, chạy với vận tốc <strong>45 km/h</strong> qua một đường hầm dài <strong>2,5 km</strong>. Hỏi mất bao lâu từ lúc đầu tàu bắt đầu vào hầm đến lúc đuôi tàu hoàn toàn ra khỏi hầm?',
+        visualType: 'statCards',
+        visualData: [
+          { label: 'Chiều dài tàu', value: '1/8 km', color: '' },
+          { label: 'Chiều dài hầm', value: '2,5 km', color: '' },
+          { label: 'Vận tốc', value: '45 km/h', color: 'var(--primary)' },
+          { label: 'Tổng quãng đường', value: '21/8 km', color: 'var(--success)' }
+        ],
+        options: [
+          { key: 'A', label: '3,0 phút' },
+          { key: 'B', label: '3,2 phút' },
+          { key: 'C', label: '3,5 phút' },
+          { key: 'D', label: '4,0 phút' }
+        ],
+        answer: 'C',
+        steps: [
+          'Quãng đường thực tế đầu tàu phải đi (bằng chiều dài hầm cộng chiều dài tàu): <code>S = 2,5 + 1/8 = 20/8 + 1/8 = 21/8 km</code>.',
+          'Thời gian tính theo giờ: <code>t = (21/8) ÷ 45 = 21/360 = 7/120 giờ</code>.',
+          'Đổi sang phút: <code>(7/120) × 60 = 7/2 = 3,5 phút</code>.'
+        ]
+      },
+      {
+        num: 22,
+        category: 'Hình không gian & Biểu tượng',
+        videoId: 'v2',
+        timestamp: '32:12',
+        videoUrl: 'https://www.youtube.com/watch?v=Dva2XPZIY3U&t=1932s',
+        title: 'Phép cộng hình — triệt tiêu nét trùng (Câu 42)',
+        prompt: 'Cho 3 hàng phép cộng hình (<code>Hình 1 + Hình 2 = Hình 3</code>). Quy luật ở hàng 1 &amp; 3: các nét/chấm <strong>giống nhau ở cùng vị trí sẽ triệt tiêu</strong>, các nét khác biệt được giữ lại. Tìm hình còn thiếu <code>?</code> ở hàng 2.',
+        visualType: 'statCards',
+        visualData: [
+          { label: 'Hàng 1', value: '3 vòng + 2 vòng = 1 vòng', color: '' },
+          { label: 'Hàng 3', value: '▲● + ▼● = ✡ (mất ●)', color: '' },
+          { label: 'Quy luật', value: 'XOR nét/chấm trùng', color: 'var(--primary)' }
+        ],
+        note: 'Mở mốc 32:12 trong video để quan sát chi tiết hình elip dọc/ngang và 5 đáp án A–E.',
+        options: [
+          { key: 'A', label: 'Hình A (trong video)' },
+          { key: 'B', label: 'Hình B (trong video)' },
+          { key: 'C', label: 'Hình C (elip ngang có đường kính qua 3 chấm: trắng-trắng-đen)' },
+          { key: 'D', label: 'Hình D (trong video)' },
+          { key: 'E', label: 'Hình E (trong video)' }
+        ],
+        answer: 'C',
+        steps: [
+          'Hàng 1 &amp; 3 minh họa quy luật <strong>XOR</strong>: các đường nét hoặc chấm tròn trùng vị trí sẽ triệt tiêu nhau.',
+          'Ở hàng 2, hình tổng cần có elip dọc + elip ngang chồng nhau, còn lại chấm đen dưới, chấm trắng giữa và chấm trắng trên.',
+          'Cần cộng thêm hình elip ngang có đường kính ngang qua 3 chấm (trắng trái, trắng giữa, đen phải) để triệt tiêu đúng các phần dư → chọn <strong>C</strong>.'
+        ]
+      },
+      {
+        num: 23,
+        category: 'Toán / Số học',
+        videoId: 'v2',
+        timestamp: '34:50',
+        videoUrl: 'https://www.youtube.com/watch?v=Dva2XPZIY3U&t=2090s',
+        title: 'Chia tiền theo tỉ lệ (Câu 44)',
+        prompt: 'Hoàng và Hà chia nhau số tiền vừa kiếm được theo tỉ lệ <strong>4 : 5</strong>. Sau khi chia, số tiền Hà nhận được là <strong>120k</strong>. Hỏi tổng số tiền họ kiếm được là bao nhiêu?',
+        visualType: 'statCards',
+        visualData: [
+          { label: 'Tỉ lệ Hoàng : Hà', value: '4 : 5', color: 'var(--primary)' },
+          { label: 'Tiền của Hà', value: '120k', color: 'var(--accent)' },
+          { label: 'Tiền của Hoàng', value: '?', color: '' },
+          { label: 'Tổng số tiền', value: '?', color: 'var(--success)' }
+        ],
+        options: [
+          { key: 'A', label: '196k' },
+          { key: 'B', label: '206k' },
+          { key: 'C', label: '216k' },
+          { key: 'D', label: '224k' }
+        ],
+        answer: 'C',
+        steps: [
+          'Vì <code>Hoàng : Hà = 4 : 5</code> và Hà nhận được <code>120k</code> (tương ứng 5 phần):',
+          'Giá trị 1 phần: <code>120 ÷ 5 = 24k</code>.',
+          'Số tiền Hoàng nhận được (4 phần): <code>24 × 4 = 96k</code>.',
+          'Tổng số tiền: <code>120k + 96k = 216k</code> (hoặc <code>24 × 9 = 216k</code>).'
+        ]
+      },
+      {
+        num: 24,
+        category: 'Suy luận Logic',
+        videoId: 'v2',
+        timestamp: '36:35',
+        videoUrl: 'https://www.youtube.com/watch?v=Dva2XPZIY3U&t=2195s',
+        title: 'Định vị trên bảng chữ cái A–Z (2) (Câu 45)',
+        prompt: 'Dùng cùng bảng chữ cái A–Z 5 cột: <em>"Hãy tìm chữ cái mà <strong>bên dưới nó 2 ô</strong> là một chữ cái mà <strong>ngay bên phải nó</strong> là chữ cái khác, có chữ cái <strong>ngay phía dưới nó</strong>, chữ cái này <strong>cách 2 ô phía bên phải là chữ X</strong>."</em>',
+        visualType: 'alphaGrid',
+        visualData: { start: 'X', answer: 'F', path: ['X', 'V', 'Q', 'P', 'F'] },
+        options: [
+          { key: 'A', label: 'A' },
+          { key: 'B', label: 'F' },
+          { key: 'C', label: 'G' },
+          { key: 'D', label: 'K' }
+        ],
+        answer: 'B',
+        steps: [
+          'Lần ngược từ mốc cố định <strong>X (hàng 5, cột 4)</strong>:',
+          '• Cách <strong>X</strong> 2 ô bên trái → <strong>V (hàng 5, cột 2)</strong>.',
+          '• Ngay phía trên <strong>V</strong> → <strong>Q (hàng 4, cột 2)</strong>.',
+          '• Ngay bên trái <strong>Q</strong> → <strong>P (hàng 4, cột 1)</strong>.',
+          '• Phía trên <strong>P</strong> 2 ô → <strong>F (hàng 2, cột 1)</strong>.'
+        ]
+      },
+      {
+        num: 25,
+        category: 'Hình không gian & Biểu tượng',
+        videoId: 'v2',
+        timestamp: '38:37',
+        videoUrl: 'https://www.youtube.com/watch?v=Dva2XPZIY3U&t=2317s',
+        title: 'Xoay & nhận dạng cấu trúc hình tròn (Câu 46)',
+        prompt: 'Cho một hình tròn chia bởi các đường chéo/vuông góc (có 1 góc vuông gồm 2 dải song song ở góc dưới-phải và 1 góc vuông có cạnh tam giác ở góc trên-trái). Hình nào bên dưới (A–E) có cấu trúc gần giống hình gốc nhất khi xoay?',
+        visualType: null,
+        note: 'Mở mốc 38:37 trong video để đối chiếu trực quan 2 cụm đặc trưng (chữ L đôi xanh & chữ L đôi đỏ) với 5 đáp án A–E.',
+        options: [
+          { key: 'A', label: 'Hình A (sai vị trí tương đối — bị loại)' },
+          { key: 'B', label: 'Hình B (sai góc vát 45° — bị loại)' },
+          { key: 'C', label: 'Hình C (sai thứ tự dải — bị loại)' },
+          { key: 'D', label: 'Hình D (bảo toàn đúng vị trí tương đối & mũi vát)' },
+          { key: 'E', label: 'Hình E (bị lật gương — bị loại)' }
+        ],
+        answer: 'D',
+        steps: [
+          'Tách hình gốc thành 2 cụm đặc trưng: cụm chữ L đôi có đường chéo nối góc và cụm chữ L đôi mở góc 90°.',
+          'Khi xoay mặt phẳng, quan hệ vị trí tương đối giữa 2 cụm, hướng mũi nhọn vát 45° và thứ tự các dải phải được giữ nguyên.',
+          'Chỉ phương án <strong>D</strong> thỏa mãn hoàn toàn các điều kiện bảo toàn cấu trúc.'
+        ]
+      },
+      {
+        num: 26,
+        category: 'Hình không gian & Biểu tượng',
+        videoId: 'v2',
+        timestamp: '42:03',
+        videoUrl: 'https://www.youtube.com/watch?v=Dva2XPZIY3U&t=2523s',
+        title: 'Ma trận 3×3 vòng tròn đồng tâm (Câu 48)',
+        prompt: 'Tìm cặp hình còn thiếu tại 2 dấu <strong>?</strong> — ô giữa <code>(2,2)</code> và góc dưới-phải <code>(3,3)</code> — trong ma trận 3×3 các vòng tròn 3 lớp (tâm – vòng giữa – vòng ngoài tô đen hoặc trắng).',
+        visualType: 'concentricMatrix',
+        options: [
+          { key: 'A', label: '(2,2): Tâm đen  /  (3,3): Vòng ngoài đen' },
+          { key: 'B', label: '(2,2): Vòng ngoài đen  /  (3,3): Tâm đen' },
+          { key: 'C', label: '(2,2): Vòng giữa đen  /  (3,3): Tâm đen' },
+          { key: 'D', label: '(2,2): Vòng ngoài đen  /  (3,3): Vòng giữa đen' },
+          { key: 'E', label: '(2,2): Tâm đen  /  (3,3): Vòng giữa đen' }
+        ],
+        answer: 'B',
+        steps: [
+          'Quy luật Sudoku 3×3: mỗi hàng và mỗi cột đều chứa đủ 3 mẫu khác nhau (1 <em>tâm đen</em>, 1 <em>vòng giữa đen</em>, 1 <em>vòng ngoài đen</em>).',
+          'Hàng 2 đã có <em>tâm đen</em> (2,1) và <em>vòng giữa đen</em> (2,3) → ô <strong>(2,2)</strong> phải là <strong>vòng ngoài đen</strong>.',
+          'Hàng 3 đã có <em>vòng ngoài đen</em> (3,1) và <em>vòng giữa đen</em> (3,2) → ô <strong>(3,3)</strong> phải là <strong>tâm đen</strong>.',
+          'Cặp đáp án khớp chính xác là <strong>B</strong>.'
+        ]
+      },
+      {
+        num: 27,
+        category: 'Toán / Số học',
+        videoId: 'v2',
+        timestamp: '42:48',
+        videoUrl: 'https://www.youtube.com/watch?v=Dva2XPZIY3U&t=2568s',
+        title: 'Tìm số thứ 3 từ trung bình cộng (Câu 49)',
+        prompt: 'Trung bình cộng của <strong>3 số là 29</strong>, trung bình cộng của <strong>2 số đầu là 38</strong>. Hãy tìm số thứ 3?',
+        visualType: 'statCards',
+        visualData: [
+          { label: 'TB 3 số', value: '29', color: '' },
+          { label: 'Tổng 3 số', value: '87', color: 'var(--primary)' },
+          { label: 'TB 2 số', value: '38', color: '' },
+          { label: 'Tổng 2 số', value: '76', color: 'var(--accent)' }
+        ],
+        options: [
+          { key: 'A', label: '9' },
+          { key: 'B', label: '11' },
+          { key: 'C', label: '13' },
+          { key: 'D', label: '15' }
+        ],
+        answer: 'B',
+        steps: [
+          'Tổng của 3 số: <code>29 × 3 = 87</code>.',
+          'Tổng của 2 số đầu: <code>38 × 2 = 76</code>.',
+          'Số thứ 3: <code>87 − 76 = 11</code>.'
+        ]
+      },
+      {
+        num: 28,
+        category: 'Hình không gian & Biểu tượng',
+        videoId: 'v2',
+        timestamp: '45:32',
+        videoUrl: 'https://www.youtube.com/watch?v=Dva2XPZIY3U&t=2732s',
+        title: 'Quy luật dãy ô 8 cột (Câu 50)',
+        prompt: 'Cho 4 thanh ngang (mỗi thanh 8 ô vuông) chứa 3 biểu tượng: vòng tròn <code>○</code>, chấm đen kèm gạch chéo <code>/●</code>, ngôi sao <code>★</code>. Tìm vị trí 3 biểu tượng ở thanh thứ 5 (<code>?</code>).',
+        visualType: 'strip8Cols',
+        options: [
+          { key: 'A', label: '○ ô 2  |  /● ô 4  |  ★ ô 6' },
+          { key: 'B', label: '○ ô 1  |  /● ô 4  |  ★ ô 7' },
+          { key: 'C', label: '○ ô 3  |  /● ô 5  |  ★ ô 7' },
+          { key: 'D', label: '○ ô 1  |  /● ô 3  |  ★ ô 5' },
+          { key: 'E', label: '○ ô 2  |  /● ô 5  |  ★ ô 8' }
+        ],
+        answer: 'D',
+        steps: [
+          'Quan sát vị trí các biểu tượng theo từng hàng (đánh số ô từ 1 đến 8):',
+          '• <code>○</code>: ô 3 → 6 → 7 → 4 → <strong>1</strong>.',
+          '• <code>/●</code>: ô 5 → 8 → 5 → 2 → <strong>3</strong>.',
+          '• <code>★</code>: ô 7 → 6 → 3 → 2 → <strong>5</strong>.',
+          'Thanh thứ 5 có đúng bộ vị trí <code>○ ô 1 | /● ô 3 | ★ ô 5</code> → chọn <strong>D</strong>.'
+        ]
+      },
+      {
+        num: 29,
+        category: 'Suy luận Logic',
+        videoId: 'v3',
+        timestamp: '03:22',
+        videoUrl: 'https://www.youtube.com/watch?v=zWRjRjeIAlI&t=202s',
+        title: 'Giải mã ngược chuỗi ký tự qua toán tử ký hiệu',
+        prompt: 'Sử dụng cùng quy tắc 4 toán tử (bảng chữ cái tiếng Anh A=1…Z=26 quay vòng). Hãy tìm chuỗi gốc <strong>?</strong> biết: <code>? → ▲ → ○ → □ → PLAN</code>',
+        visualType: 'cipherRules',
+        options: [
+          { key: '①', label: 'ZKMG' },
+          { key: '②', label: 'YKMG' },
+          { key: '③', label: 'ZLNH' },
+          { key: '④', label: 'AKMG' },
+          { key: '⑤', label: 'ZLMG' }
+        ],
+        answer: '①',
+        steps: [
+          'Giải ngược từ phải sang trái bắt đầu từ <code>PLAN</code>:',
+          '1. <strong>Ngược <code>□</code></strong> (<code>0, −1, 0, −1</code>): P−0=<strong>P</strong>, L−1=<strong>K</strong>, A−0=<strong>A</strong>, N−1=<strong>M</strong> → <code>PKAM</code>.',
+          '2. <strong>Ngược <code>○</code></strong> (đổi vị trí 3-4-1-2 về 1-2-3-4): gán 3=P, 4=K, 1=A, 2=M → đọc 1-2-3-4 được <code>AMPK</code>.',
+          '3. <strong>Ngược <code>▲</code></strong> (<code>−1, −2, −3, −4</code>, quay vòng): A−1=<strong>Z</strong>, M−2=<strong>K</strong>, P−3=<strong>M</strong>, K−4=<strong>G</strong> → <strong><code>ZKMG</code></strong>. Chọn <strong>①</strong>.'
+        ]
+      },
+      {
+        num: 30,
+        category: 'Đọc hiểu / Ngôn ngữ',
+        videoId: 'v3',
+        timestamp: '05:31',
+        videoUrl: 'https://www.youtube.com/watch?v=zWRjRjeIAlI&t=331s',
+        title: 'Sắp xếp đoạn văn: Khái niệm & hình thức Boycott',
+        prompt: 'Hãy sắp xếp 4 đoạn văn (A), (B), (C), (D) dưới đây theo đúng trình tự logic:',
+        visualType: 'paragraphs',
+        visualData: [
+          ['(A)', 'Tùy theo phạm vi, boycott (tẩy chay) được chia thành hai loại hình: boycott cấp 1 (người tiêu dùng trực tiếp ngừng mua sản phẩm/dịch vụ) và boycott cấp 2 (gây áp lực lên bên thứ ba như nhà phân phối, nhà quảng cáo để buộc họ cắt đứt quan hệ). Ngày nay, người ta thường áp dụng song song cả hai hình thức.'],
+          ['(B)', 'Tuy nhiên, boycott không nên chỉ dừng lại ở công cụ trả đũa mang tính nhất thời đối với doanh nghiệp, mà cần hướng tới vai trò và định hướng đúng đắn hơn trong tương lai.'],
+          ['(C)', 'Ví dụ, trong chiến dịch của các tổ chức dân sự nhằm phản đối việc Facebook dung túng các bài đăng thù ghét và yêu cầu tăng cường kiểm duyệt, họ đã đồng thời kêu gọi người dùng rời bỏ nền tảng và các nhà quảng cáo ngừng đăng quảng cáo.'],
+          ['(D)', 'Boycott là hành động tập thể cắt đứt giao dịch với một cá nhân hoặc tổ chức cụ thể vì lý do xã hội, chính trị hoặc kinh tế. Đoạn văn trình bày nguồn gốc lịch sử của thuật ngữ này và việc nó trở thành một danh từ chung.']
+        ],
+        options: [
+          { key: '①', label: '(A) − (C) − (D) − (B)' },
+          { key: '②', label: '(A) − (D) − (C) − (B)' },
+          { key: '③', label: '(D) − (C) − (A) − (B)' },
+          { key: '④', label: '(D) − (A) − (C) − (B)' },
+          { key: '⑤', label: '(D) − (B) − (A) − (C)' }
+        ],
+        answer: '④',
+        steps: [
+          'Đoạn <strong>(D)</strong> định nghĩa và nêu nguồn gốc khái niệm <em>boycott</em> → phải đứng đầu tiên (loại các phương án bắt đầu bằng A/B/C).',
+          'Đoạn <strong>(C)</strong> nêu ví dụ đồng thời áp dụng <em>cả hai hình thức</em> (người dùng + nhà quảng cáo) → phải có <strong>(A)</strong> phân loại 2 hình thức trước mới dẫn sang (C) được → <code>(D) → (A) → (C)</code>.',
+          'Đoạn <strong>(B)</strong> mở bằng <em>"Tuy nhiên..."</em> đóng vai trò nhận định tổng kết và định hướng → đứng cuối cùng. Đáp án: <strong>④ (D) − (A) − (C) − (B)</strong>.'
+        ]
+      }
+    ];
+
+    // Categories in clean order
+    const CATEGORIES = ['Tất cả', ...Array.from(new Set(QUESTIONS.map(q => q.category)))];
+
+    // State
+    let activeCategory = 'Tất cả';
+    let currentSlide = 0; // 0 = Cover, 1..activeList.length = Questions, activeList.length + 1 = Summary
+    const userAnswers = {}; // { [qNum]: optionKey }
+    const revealed = {};    // { [qNum]: boolean }
+    let revealAll = false;
+
+    const headerTitleEl = document.getElementById('headerTitle');
+    const stageEl = document.getElementById('slideStage');
+    const filterBarEl = document.getElementById('filterBar');
+    const navStripEl = document.getElementById('navStrip');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const solutionBtn = document.getElementById('solutionBtn');
+    const toggleAllBtn = document.getElementById('toggleAllBtn');
+    const progressBar = document.getElementById('progressBar');
+    const slideCounter = document.getElementById('slideCounter');
+    const scoreBadge = document.getElementById('scoreBadge');
+
+    function getFilteredQuestions() {
+      if (activeCategory === 'Tất cả') return QUESTIONS;
+      return QUESTIONS.filter(q => q.category === activeCategory);
+    }
+
+    function getVideo(id) {
+      return VIDEOS.find(v => v.id === id);
+    }
+
+    function getScore(list = QUESTIONS) {
+      let correct = 0;
+      let answered = 0;
+      list.forEach(q => {
+        if (userAnswers[q.num]) {
+          answered++;
+          if (userAnswers[q.num] === q.answer) correct++;
+        }
+      });
+      return { correct, answered };
+    }
+
+    function renderVisual(q) {
+      if (!q.visualType) return '';
+      const showAns = revealAll || revealed[q.num];
+
+      if (q.visualType === 'statCards' && Array.isArray(q.visualData)) {
+        const cols = q.visualData.length === 3 ? 'sm:grid-cols-3' : 'sm:grid-cols-4';
+        return `
+          <div class="grid grid-cols-2 ${cols} gap-2 text-center">
+            ${q.visualData.map(item => `
+              <div class="p-2.5 rounded-lg bg-[var(--content)] border border-[var(--border)]">
+                <div class="text-xs text-[var(--muted-foreground)]">${item.label}</div>
+                <div class="text-sm sm:text-base font-bold tabular-nums mt-0.5" ${item.color ? `style="color:${item.color}"` : ''}>${item.value}</div>
+              </div>
+            `).join('')}
+          </div>
+        `;
+      }
+
+      if (q.visualType === 'matrix5x5') {
+        const rows = [
+          ['50', '51', '49', '52', '48'],
+          ['46', '47', '45', '48', '44'],
+          ['49', '50', '?', '51', '?'],
+          ['47', '?', '46', '?', '45'],
+          ['48', '?', '47', '50', '46']
+        ];
+        const answers = { '2-2': '48', '2-4': '47', '3-1': '48', '3-3': '49', '4-1': '49' };
+        return `
+          <div class="overflow-x-auto">
+            <table class="w-full max-w-md mx-auto border-collapse text-center text-sm font-mono tabular-nums">
+              <tbody>
+                ${rows.map((r, ri) => `
+                  <tr>
+                    ${r.map((val, ci) => {
+                      const key = `${ri}-${ci}`;
+                      const isMissing = val === '?';
+                      const disp = isMissing ? (showAns ? answers[key] : '?') : val;
+                      const cls = isMissing
+                        ? (showAns
+                          ? 'bg-[var(--success)]/15 text-[var(--success)] font-bold border-2 border-[var(--success)]'
+                          : 'bg-[var(--primary)]/15 text-[var(--primary)] font-bold border-2 border-[var(--primary)]')
+                        : 'bg-[var(--content)] text-[var(--foreground)] border border-[var(--border)]';
+                      return `<td class="w-14 h-11 rounded-md ${cls}">${disp}</td>`;
+                    }).join('')}
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+        `;
+      }
+
+      if (q.visualType === 'suspects') {
+        const items = [
+          ['A', '“D là kẻ ăn trộm”'],
+          ['B', '“Tôi vô tội”'],
+          ['C', '“Đó không phải là E”'],
+          ['D', '“A đang nói dối”'],
+          ['E', '“B nói thật”']
+        ];
+        return `
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2">
+            ${items.map(([k, txt]) => `
+              <div class="p-2.5 rounded-lg bg-[var(--content)] border border-[var(--border)] space-y-1">
+                <div class="text-xs font-bold text-[var(--primary)]">Nghi phạm ${k}</div>
+                <div class="text-xs text-[var(--foreground)]">${txt}</div>
+              </div>
+            `).join('')}
+          </div>
+        `;
+      }
+
+      if (q.visualType === 'cubenet') {
+        return `
+          <div class="flex justify-center py-2 overflow-x-auto">
+            <svg width="310" height="220" viewBox="0 0 310 220" class="max-w-full h-auto">
+              <rect x="25" y="10" width="65" height="65" rx="4" fill="var(--content)" stroke="var(--foreground)" stroke-width="1.5"/>
+              <polygon points="57.5,24 38,61 77,61" fill="none" stroke="var(--foreground)" stroke-width="2"/>
+              <text x="57.5" y="71" text-anchor="middle" font-size="11" fill="var(--muted-foreground)">Trên</text>
+              <rect x="25" y="75" width="65" height="65" rx="4" fill="var(--content)" stroke="var(--foreground)" stroke-width="1.5"/>
+              <circle cx="57.5" cy="107.5" r="18" fill="none" stroke="var(--foreground)" stroke-width="2"/>
+              <rect x="90" y="75" width="65" height="65" rx="4" fill="var(--content)" stroke="var(--foreground)" stroke-width="1.5"/>
+              <line x1="98" y1="132" x2="147" y2="83" stroke="var(--foreground)" stroke-width="2"/>
+              <line x1="98" y1="112" x2="127" y2="83" stroke="var(--foreground)" stroke-width="2"/>
+              <line x1="118" y1="132" x2="147" y2="103" stroke="var(--foreground)" stroke-width="2"/>
+              <rect x="155" y="75" width="65" height="65" rx="4" fill="var(--content)" stroke="var(--foreground)" stroke-width="1.5"/>
+              <circle cx="187.5" cy="107.5" r="14" fill="var(--foreground)"/>
+              <rect x="220" y="75" width="65" height="65" rx="4" fill="var(--content)" stroke="var(--foreground)" stroke-width="1.5"/>
+              <line x1="242" y1="88" x2="242" y2="127" stroke="var(--foreground)" stroke-width="2.5"/>
+              <line x1="263" y1="88" x2="263" y2="127" stroke="var(--foreground)" stroke-width="2.5"/>
+              <rect x="25" y="140" width="65" height="65" rx="4" fill="var(--content)" stroke="var(--foreground)" stroke-width="1.5"/>
+              <rect x="37" y="152" width="41" height="41" fill="none" stroke="var(--foreground)" stroke-width="1.5"/>
+              <line x1="57.5" y1="152" x2="57.5" y2="193" stroke="var(--foreground)" stroke-width="1.5"/>
+              <line x1="37" y1="172.5" x2="78" y2="172.5" stroke="var(--foreground)" stroke-width="1.5"/>
+              <rect x="57.5" y="172.5" width="20.5" height="20.5" fill="var(--foreground)"/>
+            </svg>
+          </div>
+        `;
+      }
+
+      if (q.visualType === 'cubenetEAN') {
+        return `
+          <div class="flex justify-center py-2 overflow-x-auto">
+            <svg width="310" height="215" viewBox="0 0 310 215" class="max-w-full h-auto">
+              <!-- E (top) -->
+              <rect x="90" y="10" width="62" height="62" rx="4" fill="var(--content)" stroke="var(--foreground)" stroke-width="1.5"/>
+              <text x="121" y="48" text-anchor="middle" font-size="22" font-weight="bold" fill="var(--foreground)">E</text>
+              <!-- ⊥ (left) -->
+              <rect x="28" y="72" width="62" height="62" rx="4" fill="var(--content)" stroke="var(--foreground)" stroke-width="1.5"/>
+              <text x="59" y="110" text-anchor="middle" font-size="22" font-weight="bold" fill="var(--primary)">⊥</text>
+              <!-- A (center) -->
+              <rect x="90" y="72" width="62" height="62" rx="4" fill="var(--content)" stroke="var(--foreground)" stroke-width="1.5"/>
+              <text x="121" y="110" text-anchor="middle" font-size="22" font-weight="bold" fill="var(--foreground)">A</text>
+              <!-- P reversed (right) -->
+              <rect x="152" y="72" width="62" height="62" rx="4" fill="var(--content)" stroke="var(--foreground)" stroke-width="1.5"/>
+              <g transform="translate(214,0) scale(-1,1)">
+                <text x="31" y="110" text-anchor="middle" font-size="22" font-weight="bold" fill="var(--foreground)">P</text>
+              </g>
+              <!-- L (far right) -->
+              <rect x="214" y="72" width="62" height="62" rx="4" fill="var(--content)" stroke="var(--foreground)" stroke-width="1.5"/>
+              <text x="245" y="110" text-anchor="middle" font-size="22" font-weight="bold" fill="var(--foreground)">L</text>
+              <!-- N (bottom) -->
+              <rect x="90" y="134" width="62" height="62" rx="4" fill="var(--content)" stroke="var(--foreground)" stroke-width="1.5"/>
+              <text x="121" y="172" text-anchor="middle" font-size="22" font-weight="bold" fill="var(--foreground)">N</text>
+            </svg>
+          </div>
+        `;
+      }
+
+      if (q.visualType === 'symbolRules') {
+        const counts = [
+          { name: 'Vòng tròn rỗng (đỉnh)', cnt: '4 lần', status: 'Không chuyển tiếp', color: 'var(--error)' },
+          { name: 'Chấm đen nhỏ (đáy)', cnt: '4 lần', status: 'Không chuyển tiếp', color: 'var(--error)' },
+          { name: 'Hình tam giác lớn', cnt: '3 lần', status: 'Chuyển tiếp (bắt buộc)', color: 'var(--success)' },
+          { name: 'Chấm đen ở tâm', cnt: '3 lần', status: 'Chuyển tiếp (bắt buộc)', color: 'var(--success)' },
+          { name: 'Hình elip / tròn dấu +', cnt: '2 lần', status: 'Có thể chuyển tiếp', color: 'var(--warning)' }
+        ];
+        return `
+          <div class="space-y-2">
+            <div class="flex flex-wrap gap-2 text-xs">
+              <span class="px-2.5 py-1 rounded-md bg-[var(--content)] border border-[var(--border)]"><strong>1 lần</strong> → chuyển tiếp</span>
+              <span class="px-2.5 py-1 rounded-md bg-[var(--content)] border border-[var(--border)]"><strong>2 lần</strong> → có thể</span>
+              <span class="px-2.5 py-1 rounded-md bg-[var(--content)] border border-[var(--border)]"><strong>3 lần</strong> → chuyển tiếp</span>
+              <span class="px-2.5 py-1 rounded-md bg-[var(--content)] border border-[var(--border)]"><strong>4 lần</strong> → không chuyển tiếp</span>
+            </div>
+            ${showAns ? `
+              <div class="overflow-x-auto">
+                <table class="w-full text-xs border-collapse">
+                  <thead>
+                    <tr class="text-left text-[var(--muted-foreground)] border-b border-[var(--border)]">
+                      <th class="py-1.5 pr-3">Biểu tượng</th>
+                      <th class="py-1.5 pr-3">Số lần</th>
+                      <th class="py-1.5">Kết luận</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    ${counts.map(c => `
+                      <tr class="border-b border-[var(--border)]/60">
+                        <td class="py-1.5 pr-3 font-medium">${c.name}</td>
+                        <td class="py-1.5 pr-3 tabular-nums">${c.cnt}</td>
+                        <td class="py-1.5 font-semibold" style="color:${c.color}">${c.status}</td>
+                      </tr>
+                    `).join('')}
+                  </tbody>
+                </table>
+              </div>
+            ` : ''}
+          </div>
+        `;
+      }
+
+      if (q.visualType === 'circleTransform') {
+        return `
+          <div class="flex flex-wrap items-center justify-center gap-4 py-2 overflow-x-auto">
+            <div class="flex items-center gap-2 bg-[var(--content)] border border-[var(--border)] rounded-lg px-3 py-2">
+              <div class="text-center space-y-1">
+                <svg width="78" height="78" viewBox="0 0 80 80">
+                  <circle cx="40" cy="40" r="34" fill="none" stroke="var(--foreground)" stroke-width="1.8"/>
+                  <line x1="6" y1="40" x2="74" y2="40" stroke="var(--foreground)" stroke-width="1.2"/>
+                  <line x1="40" y1="6" x2="40" y2="74" stroke="var(--foreground)" stroke-width="1.2"/>
+                  <circle cx="26" cy="26" r="5" fill="var(--foreground)"/>
+                  <circle cx="54" cy="26" r="5" fill="none" stroke="var(--foreground)" stroke-width="1.8"/>
+                  <line x1="18" y1="53" x2="34" y2="53" stroke="var(--foreground)" stroke-width="1.8"/>
+                  <line x1="18" y1="59" x2="34" y2="59" stroke="var(--foreground)" stroke-width="1.8"/>
+                  <line x1="51" y1="47" x2="51" y2="62" stroke="var(--foreground)" stroke-width="1.8"/>
+                  <line x1="57" y1="47" x2="57" y2="62" stroke="var(--foreground)" stroke-width="1.8"/>
+                </svg>
+                <div class="text-xs text-[var(--muted-foreground)]">Mẫu gốc</div>
+              </div>
+              <span class="text-lg font-bold text-[var(--primary)]">→</span>
+              <div class="text-center space-y-1">
+                <svg width="78" height="78" viewBox="0 0 80 80">
+                  <circle cx="40" cy="40" r="34" fill="none" stroke="var(--foreground)" stroke-width="1.8"/>
+                  <line x1="6" y1="40" x2="74" y2="40" stroke="var(--foreground)" stroke-width="1.2"/>
+                  <line x1="40" y1="6" x2="40" y2="74" stroke="var(--foreground)" stroke-width="1.2"/>
+                  <line x1="23" y1="18" x2="23" y2="33" stroke="var(--foreground)" stroke-width="1.8"/>
+                  <line x1="29" y1="18" x2="29" y2="33" stroke="var(--foreground)" stroke-width="1.8"/>
+                  <line x1="46" y1="23" x2="62" y2="23" stroke="var(--foreground)" stroke-width="1.8"/>
+                  <line x1="46" y1="29" x2="62" y2="29" stroke="var(--foreground)" stroke-width="1.8"/>
+                  <circle cx="26" cy="54" r="5" fill="var(--foreground)"/>
+                  <circle cx="54" cy="54" r="5" fill="none" stroke="var(--foreground)" stroke-width="1.8"/>
+                </svg>
+                <div class="text-xs text-[var(--muted-foreground)]">Kết quả mẫu</div>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-2 bg-[var(--content)] border border-[var(--border)] rounded-lg px-3 py-2">
+              <div class="text-center space-y-1">
+                <svg width="78" height="78" viewBox="0 0 80 80">
+                  <circle cx="40" cy="40" r="34" fill="none" stroke="var(--foreground)" stroke-width="1.8"/>
+                  <line x1="6" y1="40" x2="74" y2="40" stroke="var(--muted-foreground)" stroke-width="1" stroke-dasharray="3,2"/>
+                  <line x1="40" y1="6" x2="40" y2="74" stroke="var(--muted-foreground)" stroke-width="1" stroke-dasharray="3,2"/>
+                  <line x1="16" y1="16" x2="64" y2="64" stroke="var(--muted-foreground)" stroke-width="1" stroke-dasharray="3,2"/>
+                  <line x1="64" y1="16" x2="16" y2="64" stroke="var(--muted-foreground)" stroke-width="1" stroke-dasharray="3,2"/>
+                  <path d="M40 74 L40 40 L74 40" fill="none" stroke="var(--primary)" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <div class="text-xs text-[var(--muted-foreground)]">Hình hỏi</div>
+              </div>
+              <span class="text-lg font-bold text-[var(--primary)]">→</span>
+              <div class="text-center space-y-1">
+                ${showAns ? `
+                  <svg width="78" height="78" viewBox="0 0 80 80">
+                    <circle cx="40" cy="40" r="34" fill="none" stroke="var(--success)" stroke-width="1.8"/>
+                    <line x1="6" y1="40" x2="74" y2="40" stroke="var(--muted-foreground)" stroke-width="1" stroke-dasharray="3,2"/>
+                    <line x1="40" y1="6" x2="40" y2="74" stroke="var(--muted-foreground)" stroke-width="1" stroke-dasharray="3,2"/>
+                    <line x1="16" y1="16" x2="64" y2="64" stroke="var(--muted-foreground)" stroke-width="1" stroke-dasharray="3,2"/>
+                    <line x1="64" y1="16" x2="16" y2="64" stroke="var(--muted-foreground)" stroke-width="1" stroke-dasharray="3,2"/>
+                    <path d="M40 6 L40 40 L6 40" fill="none" stroke="var(--success)" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                  <div class="text-xs font-semibold text-[var(--success)]">Đáp án B</div>
+                ` : `
+                  <div class="w-[78px] h-[78px] rounded-full border-2 border-dashed border-[var(--border)] flex items-center justify-center text-2xl font-bold text-[var(--muted-foreground)]">?</div>
+                  <div class="text-xs text-[var(--muted-foreground)]">Cần tìm</div>
+                `}
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      if (q.visualType === 'fourCirclesNum') {
+        const items = [
+          { t: '7', l: '5', r: '4', q: false },
+          { t: '9', l: '6', r: '5', q: false },
+          { t: '12', l: '15', r: '9', q: false },
+          { t: '6', l: showAns ? '3' : '?', r: '3', q: true }
+        ];
+        return `
+          <div class="flex flex-wrap items-center justify-center gap-4 py-2">
+            ${items.map((c, i) => `
+              <div class="text-center space-y-1">
+                <svg width="92" height="92" viewBox="0 0 92 92">
+                  <circle cx="46" cy="46" r="40" fill="var(--content)" stroke="${c.q && showAns ? 'var(--success)' : 'var(--foreground)'}" stroke-width="1.8"/>
+                  <line x1="6" y1="46" x2="86" y2="46" stroke="var(--border)" stroke-width="1.5"/>
+                  <line x1="46" y1="46" x2="46" y2="86" stroke="var(--border)" stroke-width="1.5"/>
+                  <text x="46" y="33" text-anchor="middle" font-size="16" font-weight="bold" fill="var(--foreground)">${c.t}</text>
+                  <text x="27" y="68" text-anchor="middle" font-size="16" font-weight="bold" fill="${c.q ? (showAns ? 'var(--success)' : 'var(--primary)') : 'var(--foreground)'}">${c.l}</text>
+                  <text x="65" y="68" text-anchor="middle" font-size="16" font-weight="bold" fill="var(--foreground)">${c.r}</text>
+                </svg>
+                <div class="text-xs text-[var(--muted-foreground)]">Hình ${i + 1}</div>
+              </div>
+            `).join('')}
+          </div>
+        `;
+      }
+
+      if (q.visualType === 'leverBalance') {
+        return `
+          <div class="flex justify-center py-2 overflow-x-auto">
+            <svg width="460" height="128" viewBox="0 0 460 128" class="max-w-full h-auto">
+              <!-- Beam -->
+              <line x1="30" y1="74" x2="430" y2="74" stroke="var(--foreground)" stroke-width="4" stroke-linecap="round"/>
+              <!-- Fulcrum -->
+              <polygon points="230,76 212,108 248,108" fill="var(--primary)"/>
+              <!-- Ticks left (7..1) -->
+              ${[1,2,3,4,5,6,7].map(d => {
+                const x = 230 - d * 26;
+                return `<line x1="${x}" y1="68" x2="${x}" y2="80" stroke="var(--muted-foreground)" stroke-width="1.5"/><text x="${x}" y="94" text-anchor="middle" font-size="10" fill="var(--muted-foreground)">${d}</text>`;
+              }).join('')}
+              <!-- Ticks right (1..7) -->
+              ${[1,2,3,4,5,6,7].map(d => {
+                const x = 230 + d * 26;
+                return `<line x1="${x}" y1="68" x2="${x}" y2="80" stroke="var(--muted-foreground)" stroke-width="1.5"/><text x="${x}" y="94" text-anchor="middle" font-size="10" fill="var(--muted-foreground)">${d}</text>`;
+              }).join('')}
+              <!-- Weights left -->
+              <rect x="${230 - 7*26 - 20}" y="30" width="40" height="32" rx="6" fill="${showAns ? 'var(--success)' : 'var(--primary)'}"/>
+              <text x="${230 - 7*26}" y="51" text-anchor="middle" font-size="13" font-weight="bold" fill="var(--primary-foreground)">${showAns ? '7kg' : '?'}</text>
+              <rect x="${230 - 4*26 - 20}" y="30" width="40" height="32" rx="6" fill="var(--secondary)" stroke="var(--border)"/>
+              <text x="${230 - 4*26}" y="51" text-anchor="middle" font-size="12" font-weight="bold" fill="var(--foreground)">8kg</text>
+              <!-- Weights right -->
+              <rect x="${230 + 3*26 - 20}" y="30" width="40" height="32" rx="6" fill="var(--secondary)" stroke="var(--border)"/>
+              <text x="${230 + 3*26}" y="51" text-anchor="middle" font-size="12" font-weight="bold" fill="var(--foreground)">7kg</text>
+              <rect x="${230 + 6*26 - 20}" y="30" width="40" height="32" rx="6" fill="var(--secondary)" stroke="var(--border)"/>
+              <text x="${230 + 6*26}" y="51" text-anchor="middle" font-size="12" font-weight="bold" fill="var(--foreground)">10kg</text>
+            </svg>
+          </div>
+        `;
+      }
+
+      if (q.visualType === 'alphaGrid' && q.visualData) {
+        const rows = [
+          ['A','B','C','D','E',''],
+          ['F','G','H','I','J',''],
+          ['K','L','M','N','O',''],
+          ['P','Q','R','S','T',''],
+          ['U','V','W','X','Y','Z']
+        ];
+        const { start, answer, path } = q.visualData;
+        return `
+          <div class="overflow-x-auto">
+            <table class="mx-auto border-collapse text-center text-sm font-mono">
+              <tbody>
+                ${rows.map(r => `
+                  <tr>
+                    ${r.map(ch => {
+                      if (!ch) return '<td class="w-10 h-9"></td>';
+                      let cls = 'bg-[var(--content)] text-[var(--foreground)] border border-[var(--border)]';
+                      if (ch === start) cls = 'bg-[var(--primary)]/20 text-[var(--primary)] font-bold border-2 border-[var(--primary)]';
+                      else if (showAns && ch === answer) cls = 'bg-[var(--success)]/20 text-[var(--success)] font-bold border-2 border-[var(--success)]';
+                      else if (showAns && path.includes(ch)) cls = 'bg-[var(--accent)]/15 text-[var(--foreground)] font-semibold border border-[var(--accent)]';
+                      return `<td class="w-10 h-9 rounded ${cls}">${ch}</td>`;
+                    }).join('')}
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+        `;
+      }
+
+      if (q.visualType === 'concentricMatrix') {
+        const drawCircle = (type, isMissing = false) => {
+          if (isMissing && !showAns) {
+            return `<div class="w-16 h-16 rounded-full border-2 border-dashed border-[var(--primary)] flex items-center justify-center text-xl font-bold text-[var(--primary)] mx-auto">?</div>`;
+          }
+          const outerFill = type === 'outer' ? 'var(--foreground)' : 'var(--content)';
+          const midFill = type === 'mid' ? 'var(--foreground)' : 'var(--content)';
+          const innerFill = type === 'inner' ? 'var(--foreground)' : 'var(--content)';
+          const strokeCol = isMissing && showAns ? 'var(--success)' : 'var(--foreground)';
+          return `
+            <svg width="64" height="64" viewBox="0 0 64 64" class="mx-auto">
+              <circle cx="32" cy="32" r="28" fill="${outerFill}" stroke="${strokeCol}" stroke-width="${isMissing && showAns ? 2.5 : 1.5}"/>
+              <circle cx="32" cy="32" r="19" fill="${midFill}" stroke="${strokeCol}" stroke-width="1.2"/>
+              <circle cx="32" cy="32" r="10" fill="${innerFill}" stroke="${strokeCol}" stroke-width="1.2"/>
+            </svg>
+          `;
+        };
+        const grid = [
+          [['mid', false], ['inner', false], ['outer', false]],
+          [['inner', false], ['outer', true], ['mid', false]],
+          [['outer', false], ['mid', false], ['inner', true]]
+        ];
+        return `
+          <div class="overflow-x-auto">
+            <table class="mx-auto border-collapse">
+              <tbody>
+                ${grid.map(r => `
+                  <tr>
+                    ${r.map(([t, miss]) => `<td class="p-2 border border-[var(--border)] bg-[var(--content)]/40 rounded">${drawCircle(t, miss)}</td>`).join('')}
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+        `;
+      }
+
+      if (q.visualType === 'strip8Cols') {
+        const rows = [
+          { lbl: 'H1', cells: { 3: '○', 5: '/●', 7: '★' } },
+          { lbl: 'H2', cells: { 6: '★○', 8: '/●' } },
+          { lbl: 'H3', cells: { 3: '★', 5: '/●', 7: '○' } },
+          { lbl: 'H4', cells: { 2: '★/', 4: '○' } },
+          { lbl: 'H5', cells: showAns ? { 1: '○', 3: '/●', 5: '★' } : {}, isQ: true }
+        ];
+        return `
+          <div class="overflow-x-auto">
+            <table class="w-full max-w-xl mx-auto border-collapse text-center text-xs sm:text-sm tabular-nums">
+              <thead>
+                <tr class="text-[var(--muted-foreground)]">
+                  <th class="w-10 py-1"></th>
+                  ${[1,2,3,4,5,6,7,8].map(n => `<th class="py-1 font-medium">${n}</th>`).join('')}
+                </tr>
+              </thead>
+              <tbody>
+                ${rows.map(r => `
+                  <tr>
+                    <td class="font-bold text-[var(--muted-foreground)] pr-2">${r.lbl}</td>
+                    ${[1,2,3,4,5,6,7,8].map(c => {
+                      const val = r.cells[c] || (r.isQ && !showAns ? '' : '');
+                      const cls = r.isQ
+                        ? (showAns ? 'bg-[var(--success)]/15 border-2 border-[var(--success)] text-[var(--success)] font-bold' : 'bg-[var(--primary)]/10 border border-dashed border-[var(--primary)]')
+                        : 'bg-[var(--content)] border border-[var(--border)]';
+                      return `<td class="h-9 ${cls}">${val}</td>`;
+                    }).join('')}
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+        `;
+      }
+
+      if (q.visualType === 'cipherRules') {
+        return `
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
+            <div class="p-2.5 rounded-lg bg-[var(--content)] border border-[var(--border)] text-center">
+              <div class="text-base font-bold">♣</div>
+              <div class="text-[var(--muted-foreground)] mt-0.5">Hoán vị 2-1-3-4</div>
+            </div>
+            <div class="p-2.5 rounded-lg bg-[var(--content)] border border-[var(--border)] text-center">
+              <div class="text-base font-bold">▲</div>
+              <div class="text-[var(--muted-foreground)] mt-0.5">+1, +2, +3, +4</div>
+            </div>
+            <div class="p-2.5 rounded-lg bg-[var(--content)] border border-[var(--border)] text-center">
+              <div class="text-base font-bold">□</div>
+              <div class="text-[var(--muted-foreground)] mt-0.5">0, +1, 0, +1</div>
+            </div>
+            <div class="p-2.5 rounded-lg bg-[var(--content)] border border-[var(--border)] text-center">
+              <div class="text-base font-bold">○</div>
+              <div class="text-[var(--muted-foreground)] mt-0.5">Hoán vị 3-4-1-2</div>
+            </div>
+          </div>
+        `;
+      }
+
+      if (q.visualType === 'paragraphs' && Array.isArray(q.visualData)) {
+        return `
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            ${q.visualData.map(([k, txt]) => `
+              <div class="p-3 rounded-lg bg-[var(--content)] border border-[var(--border)] text-xs leading-relaxed">
+                <span class="font-bold text-[var(--primary)] mr-1">${k}</span>${txt}
+              </div>
+            `).join('')}
+          </div>
+        `;
+      }
+
+      return '';
+    }
+
+    function renderFilterBar() {
+      filterBarEl.innerHTML = CATEGORIES.map(cat => {
+        const cnt = cat === 'Tất cả' ? QUESTIONS.length : QUESTIONS.filter(q => q.category === cat).length;
+        const active = activeCategory === cat;
+        const cls = active
+          ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]'
+          : 'bg-[var(--content)] text-[var(--foreground)] border-[var(--border)] hover:bg-[var(--secondary)]';
+        return `
+          <button type="button" onclick="setCategory('${cat.replace(/'/g, "\\'")}')" class="px-2.5 py-1 rounded-full text-xs font-medium shrink-0 border transition-colors cursor-pointer whitespace-nowrap ${cls}">
+            ${cat} <span class="opacity-75 tabular-nums">(${cnt})</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function renderNavStrip(activeList) {
+      const totalSlides = activeList.length + 2;
+      const pills = [];
+      pills.push(`
+        <button onclick="goTo(0)" class="px-2.5 py-1 rounded-md text-xs font-medium shrink-0 cursor-pointer transition-colors ${currentSlide === 0 ? 'bg-[var(--primary)] text-[var(--primary-foreground)]' : 'bg-[var(--content)] border border-[var(--border)] hover:bg-[var(--secondary)]'}">
+          Bìa
+        </button>
+      `);
+      activeList.forEach((q, idx) => {
+        const slideIdx = idx + 1;
+        const ans = userAnswers[q.num];
+        const isCurrent = currentSlide === slideIdx;
+        let cls = 'bg-[var(--content)] border border-[var(--border)] hover:bg-[var(--secondary)]';
+        if (isCurrent) {
+          cls = 'bg-[var(--primary)] text-[var(--primary-foreground)] border border-[var(--primary)]';
+        } else if (ans) {
+          cls = ans === q.answer
+            ? 'bg-[var(--success)]/15 text-[var(--success)] border border-[var(--success)]'
+            : 'bg-[var(--error)]/15 text-[var(--error)] border border-[var(--error)]';
+        }
+        pills.push(`
+          <button onclick="goTo(${slideIdx})" class="px-2 py-1 rounded-md text-xs font-medium shrink-0 cursor-pointer tabular-nums transition-colors ${cls}">
+            ${q.num}
+          </button>
+        `);
+      });
+      pills.push(`
+        <button onclick="goTo(${totalSlides - 1})" class="px-2.5 py-1 rounded-md text-xs font-medium shrink-0 cursor-pointer transition-colors ${currentSlide === totalSlides - 1 ? 'bg-[var(--primary)] text-[var(--primary-foreground)]' : 'bg-[var(--content)] border border-[var(--border)] hover:bg-[var(--secondary)]'}">
+          Tổng kết
+        </button>
+      `);
+      navStripEl.innerHTML = pills.join('');
+    }
+
+    function renderCover(activeList) {
+      const counts = {};
+      QUESTIONS.forEach(q => { counts[q.category] = (counts[q.category] || 0) + 1; });
+
+      return `
+        <div class="space-y-6 my-auto">
+          <div class="space-y-2 text-center max-w-2xl mx-auto">
+            <span class="inline-block text-xs font-semibold px-3 py-1 rounded-full bg-[var(--primary)]/15 text-[var(--primary)] border border-[var(--primary)]/30">
+              Bộ đề luyện thi thực chiến • ${QUESTIONS.length} câu
+            </span>
+            <h2 class="text-2xl sm:text-3xl font-bold tracking-tight">Bài thi GSAT của Samsung</h2>
+            <p class="text-sm text-[var(--muted-foreground)] leading-relaxed">
+              <strong>${QUESTIONS.length} câu hỏi</strong> chọn lọc được trích xuất trực tiếp từ 4 video chữa đề GSAT trên YouTube (tiếng Việt &amp; tiếng Hàn đã dịch),
+              hỗ trợ lọc theo dạng bài, chọn đáp án trực tiếp và lời giải chi tiết từng bước.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5">
+            ${Object.entries(counts).map(([cat, cnt]) => `
+              <button type="button" onclick="setCategory('${cat.replace(/'/g, "\\'")}', true)" class="p-3 rounded-xl bg-[var(--content)] border border-[var(--border)] hover:border-[var(--primary)] text-center space-y-0.5 transition-colors cursor-pointer">
+                <div class="text-lg font-bold text-[var(--primary)] tabular-nums">${cnt}</div>
+                <div class="text-xs text-[var(--muted-foreground)] leading-tight">${cat}</div>
+              </button>
+            `).join('')}
+          </div>
+
+          <div class="bg-[var(--content)] border border-[var(--border)] rounded-xl p-4 space-y-2.5">
+            <h3 class="text-xs font-bold uppercase tracking-wide text-[var(--muted-foreground)]">Nguồn 4 video YouTube đã tổng hợp</h3>
+            <ul class="space-y-2 text-xs">
+              ${VIDEOS.map((v, i) => `
+                <li class="flex flex-wrap items-baseline justify-between gap-2 pb-2 border-b border-[var(--border)]/60 last:border-b-0 last:pb-0">
+                  <div class="min-w-0">
+                    <span class="font-semibold mr-1">${i + 1}.</span>
+                    <a href="${v.url}" target="_blank" rel="noopener noreferrer" class="text-[var(--link)] hover:underline font-medium">${v.title}</a>
+                    <span class="text-[var(--muted-foreground)] ml-1">— ${v.channel}</span>
+                  </div>
+                  <span class="text-[var(--muted-foreground)] shrink-0">${v.lang}</span>
+                </li>
+              `).join('')}
+            </ul>
+          </div>
+
+          <div class="text-center pt-1">
+            <button onclick="goTo(1)" class="px-6 py-2.5 rounded-lg text-sm font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 transition-opacity cursor-pointer">
+              Bắt đầu làm ${activeCategory === 'Tất cả' ? 'Câu 1' : `nhóm ${activeCategory} (${activeList.length} câu)`} →
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderQuestion(q, posIdx, activeList) {
+      const video = getVideo(q.videoId);
+      const selected = userAnswers[q.num];
+      const showSol = revealAll || revealed[q.num];
+
+      return `
+        <div class="space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[var(--border)]">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="text-xs font-bold px-2.5 py-1 rounded-md bg-[var(--primary)] text-[var(--primary-foreground)]">Câu ${q.num}/${QUESTIONS.length}</span>
+              ${activeCategory !== 'Tất cả' ? `<span class="text-xs font-medium px-2 py-1 rounded-md bg-[var(--content)] text-[var(--muted-foreground)] border border-[var(--border)] tabular-nums">${posIdx + 1}/${activeList.length} trong nhóm</span>` : ''}
+              <span class="text-xs font-medium px-2.5 py-1 rounded-md bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)]">${q.category}</span>
+            </div>
+            <a href="${q.videoUrl}" target="_blank" rel="noopener noreferrer" class="text-xs text-[var(--link)] hover:underline inline-flex items-center gap-1">
+              ▶ Nguồn: ${video.channel} (${q.timestamp})
+            </a>
+          </div>
+
+          <div class="space-y-1.5">
+            <h2 class="text-base sm:text-lg font-bold">${q.title}</h2>
+            <p class="text-sm leading-relaxed text-[var(--foreground)]">${q.prompt}</p>
+            ${q.note ? `<p class="text-xs text-[var(--muted-foreground)] italic">${q.note}</p>` : ''}
+          </div>
+
+          ${renderVisual(q)}
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
+            ${q.options.map(opt => {
+              const isSelected = selected === opt.key;
+              const isCorrect = opt.key === q.answer;
+              let btnCls = 'bg-[var(--content)] border border-[var(--border)] hover:border-[var(--primary)]';
+              let badge = '';
+
+              if (showSol) {
+                if (isCorrect) {
+                  btnCls = 'bg-[var(--success)]/15 border-2 border-[var(--success)] text-[var(--foreground)]';
+                  badge = '<span class="ml-auto text-xs font-bold text-[var(--success)]">✓ Đúng</span>';
+                } else if (isSelected && !isCorrect) {
+                  btnCls = 'bg-[var(--error)]/15 border-2 border-[var(--error)] text-[var(--foreground)]';
+                  badge = '<span class="ml-auto text-xs font-bold text-[var(--error)]">✗ Sai</span>';
+                }
+              } else if (isSelected) {
+                if (isCorrect) {
+                  btnCls = 'bg-[var(--success)]/15 border-2 border-[var(--success)] text-[var(--foreground)]';
+                  badge = '<span class="ml-auto text-xs font-bold text-[var(--success)]">✓ Chính xác</span>';
+                } else {
+                  btnCls = 'bg-[var(--error)]/15 border-2 border-[var(--error)] text-[var(--foreground)]';
+                  badge = '<span class="ml-auto text-xs font-bold text-[var(--error)]">✗ Chưa đúng</span>';
+                }
+              }
+
+              return `
+                <button type="button" onclick="selectOption(${q.num}, '${opt.key}')" class="w-full text-left p-3 rounded-lg flex items-center gap-3 transition-colors cursor-pointer ${btnCls}">
+                  <span class="w-7 h-7 rounded-md bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] flex items-center justify-center text-xs font-bold shrink-0">${opt.key}</span>
+                  <span class="text-sm font-medium leading-snug">${opt.label}</span>
+                  ${badge}
+                </button>
+              `;
+            }).join('')}
+          </div>
+
+          ${showSol ? `
+            <div class="p-4 rounded-xl bg-[var(--success)]/10 border border-[var(--success)]/40 space-y-2 slide-fade">
+              <div class="flex items-center justify-between gap-2">
+                <h3 class="text-sm font-bold text-[var(--success)]">Đáp án đúng: ${q.answer} — Lời giải chi tiết</h3>
+                <a href="${q.videoUrl}" target="_blank" rel="noopener noreferrer" class="text-xs text-[var(--link)] hover:underline">Mở video giải</a>
+              </div>
+              <ol class="list-decimal list-inside space-y-1.5 text-sm leading-relaxed">
+                ${q.steps.map(s => `<li>${s}</li>`).join('')}
+              </ol>
+            </div>
+          ` : ''}
+        </div>
+      `;
+    }
+
+    function renderSummary(activeList) {
+      const { correct, answered } = getScore(activeList);
+      const total = activeList.length;
+      const pct = total ? Math.round((correct / total) * 100) : 0;
+
+      return `
+        <div class="space-y-5 my-auto">
+          <div class="text-center space-y-2">
+            <h2 class="text-2xl font-bold">Tổng kết kết quả ôn luyện${activeCategory !== 'Tất cả' ? ` (${activeCategory})` : ''}</h2>
+            <p class="text-sm text-[var(--muted-foreground)]">Bạn đã trả lời <strong>${answered}/${total}</strong> câu • Đúng <strong>${correct}/${total}</strong> câu (${pct}%).</p>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-5 lg:grid-cols-6 gap-2">
+            ${activeList.map((q, idx) => {
+              const ans = userAnswers[q.num];
+              let cls = 'bg-[var(--content)] border border-[var(--border)] text-[var(--muted-foreground)]';
+              let status = 'Chưa làm';
+              if (ans === q.answer) {
+                cls = 'bg-[var(--success)]/15 border border-[var(--success)] text-[var(--success)]';
+                status = `Đúng (${ans})`;
+              } else if (ans) {
+                cls = 'bg-[var(--error)]/15 border border-[var(--error)] text-[var(--error)]';
+                status = `Sai (${ans} → ${q.answer})`;
+              }
+              return `
+                <button onclick="goTo(${idx + 1})" class="p-2.5 rounded-lg text-left cursor-pointer hover:opacity-85 transition-opacity ${cls}">
+                  <div class="text-xs font-bold">Câu ${q.num}</div>
+                  <div class="text-xs mt-0.5 truncate">${status}</div>
+                </button>
+              `;
+            }).join('')}
+          </div>
+
+          <div class="bg-[var(--content)] border border-[var(--border)] rounded-xl p-4 space-y-2">
+            <h3 class="text-xs font-bold uppercase tracking-wide text-[var(--muted-foreground)]">Xem lại toàn bộ video gốc trên YouTube</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+              ${VIDEOS.map(v => `
+                <a href="${v.url}" target="_blank" rel="noopener noreferrer" class="p-2.5 rounded-lg bg-[var(--card)] border border-[var(--border)] hover:border-[var(--primary)] transition-colors block">
+                  <div class="font-semibold text-[var(--link)] line-clamp-1">${v.title}</div>
+                  <div class="text-[var(--muted-foreground)] mt-0.5">${v.channel} • ${v.lang}</div>
+                </a>
+              `).join('')}
+            </div>
+          </div>
+
+          <div class="flex flex-wrap justify-center gap-3">
+            <button onclick="resetQuiz()" class="px-4 py-2 rounded-lg text-sm font-medium bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] hover:opacity-90 cursor-pointer">
+              Làm lại từ đầu
+            </button>
+            <button onclick="goTo(1)" class="px-4 py-2 rounded-lg text-sm font-medium bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 cursor-pointer">
+              Xem lại từ đầu
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    function render() {
+      const activeList = getFilteredQuestions();
+      const totalSlides = activeList.length + 2;
+      if (currentSlide >= totalSlides) currentSlide = totalSlides - 1;
+
+      const overall = getScore(QUESTIONS);
+      headerTitleEl.textContent = `Ôn luyện GSAT Samsung — Bộ Slide ${QUESTIONS.length} Câu`;
+      scoreBadge.textContent = `Điểm: ${overall.correct}/${QUESTIONS.length} (đã làm ${overall.answered})`;
+
+      const pct = totalSlides > 1 ? Math.round((currentSlide / (totalSlides - 1)) * 100) : 0;
+      progressBar.style.width = `${pct}%`;
+
+      if (currentSlide === 0) {
+        slideCounter.textContent = `Trang bìa • ${activeCategory === 'Tất cả' ? `${QUESTIONS.length} câu` : `${activeCategory} (${activeList.length} câu)`}`;
+        stageEl.innerHTML = renderCover(activeList);
+        solutionBtn.classList.add('invisible');
+      } else if (currentSlide <= activeList.length) {
+        const q = activeList[currentSlide - 1];
+        slideCounter.textContent = `Câu ${q.num}/${QUESTIONS.length} — ${q.category}`;
+        stageEl.innerHTML = renderQuestion(q, currentSlide - 1, activeList);
+        solutionBtn.classList.remove('invisible');
+        const showSol = revealAll || revealed[q.num];
+        solutionBtn.textContent = showSol ? 'Ẩn lời giải' : 'Xem đáp án & lời giải';
+      } else {
+        slideCounter.textContent = 'Tổng kết & Nguồn video';
+        stageEl.innerHTML = renderSummary(activeList);
+        solutionBtn.classList.add('invisible');
+      }
+
+      prevBtn.disabled = currentSlide === 0;
+      nextBtn.disabled = currentSlide === totalSlides - 1;
+      nextBtn.textContent = currentSlide === 0 ? 'Bắt đầu →' : (currentSlide === activeList.length ? 'Xem tổng kết →' : 'Câu tiếp →');
+      toggleAllBtn.textContent = revealAll ? 'Ẩn tất cả đáp án' : 'Hiện tất cả đáp án';
+
+      stageEl.classList.remove('slide-fade');
+      void stageEl.offsetWidth;
+      stageEl.classList.add('slide-fade');
+
+      renderFilterBar();
+      renderNavStrip(activeList);
+    }
+
+    function setCategory(cat, startImmediately = false) {
+      activeCategory = cat;
+      currentSlide = startImmediately ? 1 : 0;
+      render();
+    }
+
+    function goTo(index) {
+      const totalSlides = getFilteredQuestions().length + 2;
+      if (index < 0 || index >= totalSlides) return;
+      currentSlide = index;
+      render();
+    }
+
+    function selectOption(qNum, optKey) {
+      userAnswers[qNum] = optKey;
+      revealed[qNum] = true;
+      render();
+    }
+
+    function toggleSolution() {
+      const activeList = getFilteredQuestions();
+      if (currentSlide < 1 || currentSlide > activeList.length) return;
+      const q = activeList[currentSlide - 1];
+      if (revealAll) {
+        revealAll = false;
+        revealed[q.num] = false;
+      } else {
+        revealed[q.num] = !revealed[q.num];
+      }
+      render();
+    }
+
+    function resetQuiz() {
+      Object.keys(userAnswers).forEach(k => delete userAnswers[k]);
+      Object.keys(revealed).forEach(k => delete revealed[k]);
+      revealAll = false;
+      goTo(1);
+    }
+
+    prevBtn.addEventListener('click', () => goTo(currentSlide - 1));
+    nextBtn.addEventListener('click', () => goTo(currentSlide + 1));
+    solutionBtn.addEventListener('click', toggleSolution);
+    toggleAllBtn.addEventListener('click', () => {
+      revealAll = !revealAll;
+      render();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') goTo(currentSlide + 1);
+      else if (e.key === 'ArrowLeft') goTo(currentSlide - 1);
+      else if (e.key === ' ' && document.activeElement.tagName !== 'BUTTON' && document.activeElement.tagName !== 'A') {
+        e.preventDefault();
+        toggleSolution();
+      }
+    });
+
+    render();
+  </script>
+</body>
+</html>
+
